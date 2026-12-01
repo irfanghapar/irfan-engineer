@@ -135,6 +135,11 @@
   .lede{ margin-top:2.8rem; }
   .lede > p:first-of-type{ font-family:"Instrument Serif", Georgia, serif; font-size:1.8rem; line-height:1.25; margin-bottom:.4rem; }
   .count{ color:var(--muted); font-size:1.05rem; }
+  .timer{ display:grid; grid-template-columns:repeat(4, 1fr); gap:.55rem; margin:1.1rem 0 .7rem; }
+  .tu{ background:#fff; border-radius:14px; padding:.6rem .2rem .5rem; text-align:center; box-shadow:0 0 0 1px var(--line), 0 12px 22px -16px rgba(33,82,78,.45); overflow:hidden; }
+  .tn{ display:block; font-family:"Instrument Serif", Georgia, serif; font-size:2.3rem; line-height:1; color:var(--teal); font-variant-numeric:tabular-nums; }
+  .tl{ display:block; font-size:.78rem; color:var(--muted); margin-top:.2rem; }
+  .timer.done .tu{ opacity:.45; }
 
   .snaps{ position:relative; height:16rem; margin:2.4rem 0 0; }
   .snap{ position:absolute; width:9.2rem; margin:0; background:#fff; padding:.45rem .45rem 2.2rem; cursor:pointer; -webkit-tap-highlight-color:transparent;
@@ -340,7 +345,13 @@
 
   <section class="lede">
     <p>The stay is booked. The tank is full. All that’s missing is you, on Friday.</p>
-    <p class="count">I’ll be outside Kolej Ungku Omar on Friday, somewhere between 11 and 12.</p>
+    <div class="timer" id="timer">
+      <div class="tu"><span class="tn" id="tD">0</span><span class="tl" id="tDl">days</span></div>
+      <div class="tu"><span class="tn" id="tH">00</span><span class="tl" id="tHl">hours</span></div>
+      <div class="tu"><span class="tn" id="tM">00</span><span class="tl" id="tMl">minutes</span></div>
+      <div class="tu"><span class="tn" id="tS">00</span><span class="tl" id="tSl">seconds</span></div>
+    </div>
+    <p class="count" id="tword">until I’m outside Kolej Ungku Omar on Friday. Somewhere between 11 and 12, give or take a traffic jam.</p>
   </section>
 
   <section class="snaps-wrap">
@@ -574,6 +585,29 @@
     document.addEventListener('visibilitychange', function () { running = !document.hidden; if (running) { last = performance.now(); requestAnimationFrame(frame); } });
     requestAnimationFrame(frame);
   }
+
+  /* ---------- the timer ---------- */
+  var PICKUP = new Date('2026-12-04T11:00:00+08:00').getTime(), HOME = new Date('2026-12-06T18:00:00+08:00').getTime();
+  var tEl = { D: $('#tD'), H: $('#tH'), M: $('#tM'), S: $('#tS') }, tLb = { D: $('#tDl'), H: $('#tHl'), M: $('#tMl'), S: $('#tSl') };
+  var tWord = $('#tword'), timer = $('#timer'), lastV = {};
+  var names = { D: ['day', 'days'], H: ['hour', 'hours'], M: ['minute', 'minutes'], S: ['second', 'seconds'] };
+  function setU(k, v, pad) {
+    var txt = pad ? (v < 10 ? '0' : '') + v : String(v);
+    tLb[k].textContent = names[k][v === 1 ? 0 : 1];
+    if (lastV[k] === txt) return;
+    lastV[k] = txt; tEl[k].textContent = txt;
+    if (G && !reduce && !document.body.classList.contains('locked')) G.fromTo(tEl[k], { y: -10, opacity: .2 }, { y: 0, opacity: 1, duration: .35, ease: 'power2.out' });
+  }
+  function tickTimer() {
+    var now = Date.now(), d = Math.max(0, PICKUP - now), s = Math.floor(d / 1000);
+    setU('D', Math.floor(s / 86400)); setU('H', Math.floor(s % 86400 / 3600), true); setU('M', Math.floor(s % 3600 / 60), true); setU('S', s % 60, true);
+    if (now >= PICKUP) {
+      timer.classList.add('done');
+      tWord.textContent = now < PICKUP + 90 * 60e3 ? 'Any minute now. I’m on my way to Kolej Ungku Omar.'
+        : now < HOME ? 'We’re on the island.' : 'That was Penang. Thank you for coming.';
+    }
+  }
+  tickTimer(); setInterval(tickTimer, 1000);
 
   /* ---------- card tilt (desktop) ---------- */
   var card = $('#card');
