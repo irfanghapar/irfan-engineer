@@ -76,7 +76,18 @@
   .door.l .ring{ right:9%; } .door.r .ring{ left:9%; }
   .ring::before{ content:""; position:absolute; left:50%; top:0; width:12px; height:12px; margin-left:-6px; border-radius:50%; background:radial-gradient(circle at 35% 35%, #FBE7A8, #B0852F); box-shadow:0 2px 4px rgba(0,0,0,.35); }
   .ring::after{ content:""; position:absolute; left:50%; top:6px; width:26px; height:26px; margin-left:-13px; border-radius:50%; border:4px solid #D8B35A; box-shadow:0 3px 6px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.4); }
-  .knock{ position:absolute; left:0; right:0; bottom:calc(13vh + 1.1rem); z-index:5; text-align:center; color:#FBF1DA; font-weight:600; font-size:1rem; text-shadow:0 2px 8px rgba(0,0,0,.55); pointer-events:none; }
+  .knock{ position:absolute; left:0; right:0; bottom:calc(13vh + 1rem); z-index:5; text-align:center; color:#FBF1DA; font-weight:600; font-size:1.05rem; text-shadow:0 2px 8px rgba(0,0,0,.55); pointer-events:none; }
+  .knock p{ display:inline-block; }
+  .kdots{ display:flex; justify-content:center; gap:.5rem; margin-top:.45rem; }
+  .kdots i{ width:9px; height:9px; border-radius:50%; border:1.5px solid rgba(251,241,218,.85); transition:background-color .2s ease, box-shadow .2s ease; }
+  .kdots i.on{ background:#FBF1DA; box-shadow:0 0 12px rgba(255,220,150,.95); }
+  .seam{ position:absolute; left:50%; top:3%; bottom:3%; width:6px; margin-left:-3px; z-index:3; pointer-events:none; opacity:0; mix-blend-mode:screen; filter:blur(3px);
+    background:linear-gradient(180deg, transparent, rgba(255,227,166,.95) 18%, #FFD58C 50%, rgba(255,227,166,.95) 82%, transparent); }
+  .inside{ position:absolute; left:50%; top:30%; z-index:4; margin:0; transform:translateX(-50%); font-family:"Instrument Serif", Georgia, serif; font-style:italic; font-size:1.7rem; line-height:1; color:#FFF3D1; white-space:nowrap; opacity:0; pointer-events:none; text-shadow:0 0 18px rgba(255,190,100,.95), 0 0 4px rgba(120,70,20,.6); }
+  .fx{ position:absolute; inset:0; z-index:6; pointer-events:none; overflow:hidden; }
+  .ripple{ position:absolute; width:84px; height:84px; margin:-42px 0 0 -42px; border-radius:50%; border:2px solid rgba(251,241,218,.9); box-shadow:0 0 18px rgba(255,220,150,.55), inset 0 0 12px rgba(255,220,150,.35); }
+  .kword{ position:absolute; margin:0; font-family:"Instrument Serif", Georgia, serif; font-style:italic; font-size:1.8rem; line-height:1; color:#FBF1DA; white-space:nowrap; text-shadow:0 2px 12px rgba(0,0,0,.5); transform:translate(-50%,-50%); }
+  .flood{ position:absolute; inset:0; z-index:7; pointer-events:none; opacity:0; background:radial-gradient(circle at 50% 58%, rgba(255,240,205,1), rgba(255,220,160,.75) 35%, rgba(255,214,150,0) 72%); }
   .tiles{ position:absolute; left:0; right:0; bottom:0; height:13vh; border-top:6px solid #D9C7A0; background-color:#F8F1E4;
     background-image:
       radial-gradient(circle at 50% 50%, var(--bloom) 0 13%, transparent 14%),
@@ -272,10 +283,14 @@
     <div class="doorway" id="doorway" role="button" tabindex="0" aria-label="Shophouse doors. Tap to knock.">
       <div class="door l"><div class="slats"></div><div class="panel"></div><div class="ring"></div></div>
       <div class="door r"><div class="slats"></div><div class="panel"></div><div class="ring"></div></div>
+      <div class="seam" id="seam"></div>
+      <p class="inside" id="inside">Coming!</p>
     </div>
   </div>
-  <p class="knock" id="knock">Knock</p>
+  <div class="knock" id="knockBox"><p id="knock">Knock</p><div class="kdots" aria-hidden="true"><i></i><i></i><i></i></div></div>
   <div class="tiles"></div>
+  <div class="fx" id="fx"></div>
+  <div class="flood" id="flood"></div>
 </div>
 
 <canvas id="glow" aria-hidden="true"></canvas>
@@ -490,8 +505,59 @@
     confetti(base);
   }
 
-  /* ---------- the doors: knock twice ---------- */
-  var opener = $('#opener'), doorway = $('#doorway'), knock = $('#knock'), knocks = 0, opened = false;
+  /* ---------- the doors: knock three times ---------- */
+  var opener = $('#opener'), doorway = $('#doorway'), knockText = $('#knock'), fx = $('#fx'), seam = $('#seam'), inside = $('#inside'), flood = $('#flood');
+  var dots = [].slice.call(document.querySelectorAll('.kdots i'));
+  var NEED = 3, knocks = 0, opened = false;
+  var prompts = ['Knock', 'Again', 'Once more'], words = ['knock', 'knock knock', 'knock!'];
+
+  // sound: a synthesised wooden knock and a small welcome chime (no files to load)
+  var AC = null;
+  function audio() {
+    if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; } }
+    if (AC && AC.state === 'suspended') { try { AC.resume(); } catch (e) {} }
+    return AC;
+  }
+  function knockSound(power) {
+    var ac = audio(); if (!ac) return;
+    var t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(165, t); o.frequency.exponentialRampToValueAtTime(52, t + .14);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.6 * power, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .2);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + .22);
+    var len = Math.floor(ac.sampleRate * .045), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+    for (var k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / len, 5);
+    var n = ac.createBufferSource(), bp = ac.createBiquadFilter(), ng = ac.createGain();
+    n.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = 950 + Math.random() * 350; bp.Q.value = 1.3; ng.gain.value = .55 * power;
+    n.connect(bp); bp.connect(ng); ng.connect(ac.destination); n.start(t);
+  }
+  function chime() {
+    var ac = audio(); if (!ac) return;
+    var t = ac.currentTime;
+    [1318.5, 1661.2, 1975.5, 2637].forEach(function (f, k) {
+      var o = ac.createOscillator(), g = ac.createGain(), s = t + k * .09;
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(.1, s + .01); g.gain.exponentialRampToValueAtTime(.0001, s + 1.3);
+      o.connect(g); g.connect(ac.destination); o.start(s); o.stop(s + 1.4);
+    });
+  }
+
+  function ripple(x, y, big) {
+    if (!G || reduce) return;
+    var r = document.createElement('div'); r.className = 'ripple'; r.style.left = x + 'px'; r.style.top = y + 'px'; fx.appendChild(r);
+    G.fromTo(r, { scale: .2, opacity: big ? .95 : .5 }, { scale: big ? 2.8 : 1.6, opacity: 0, duration: big ? .75 : 1.1, ease: 'power2.out', onComplete: function () { r.remove(); } });
+    if (!big) return;
+    var r2 = r.cloneNode(); fx.appendChild(r2);
+    G.fromTo(r2, { scale: .1, opacity: .7 }, { scale: 1.7, opacity: 0, duration: .55, delay: .08, ease: 'power2.out', onComplete: function () { r2.remove(); } });
+  }
+  function floatWord(x, y, n) {
+    if (!G || reduce) return;
+    var w = document.createElement('p'); w.className = 'kword'; w.textContent = words[Math.min(n, words.length) - 1];
+    w.style.left = x + 'px'; w.style.top = y + 'px'; fx.appendChild(w);
+    var tilt = (Math.random() - .5) * 18;
+    G.fromTo(w, { y: 0, opacity: 0, scale: .5, rotation: tilt }, { y: -72, opacity: 1, scale: 1, duration: .45, ease: 'back.out(2.4)' });
+    G.to(w, { y: -115, opacity: 0, duration: .5, delay: .55, ease: 'power1.in', onComplete: function () { w.remove(); } });
+  }
+
   function reveal() {
     document.body.classList.remove('locked');
     if (G && !reduce) G.from('#page > *', { y: 28, opacity: 0, duration: .9, stagger: .1, ease: 'power3.out', clearProps: 'transform' });
@@ -500,39 +566,76 @@
   }
   function openDoors() {
     if (opened) return; opened = true;
-    knock.textContent = '';
-    burst({ particleCount: 120, spread: 110, origin: { y: .55 } });
-    setTimeout(function () { burst({ particleCount: 50, angle: 60, spread: 55, origin: { x: 0, y: .7 } }); burst({ particleCount: 50, angle: 120, spread: 55, origin: { x: 1, y: .7 } }); }, 300);
     if (G && !reduce) {
       var tl = G.timeline({ onComplete: function () { opener.remove(); } });
-      tl.to('.door.l', { rotationY: -108, duration: 1.5, ease: 'power3.inOut' }, 0)
-        .to('.door.r', { rotationY: 108, duration: 1.5, ease: 'power3.inOut' }, 0)
-        .to('.sign', { y: -40, opacity: 0, duration: .7, ease: 'power2.in' }, .5)
-        .to(opener, { scale: 1.25, opacity: 0, duration: .8, ease: 'power2.in', transformOrigin: '50% 60%' }, 1.1);
-      setTimeout(reveal, 900);
+      tl.to('#knockBox', { opacity: 0, y: 10, duration: .3 }, 0)
+        .fromTo(inside, { opacity: 0, y: 12, scale: .8 }, { opacity: 1, y: 0, scale: 1, duration: .45, ease: 'back.out(2.2)' }, .25)
+        .to(inside, { opacity: 0, y: -8, duration: .25 }, 1.05)
+        .add(function () { chime(); }, 1.05)
+        .to('.door.l', { rotationY: -16, duration: .3, ease: 'power2.out' }, 1.1)
+        .to('.door.r', { rotationY: 16, duration: .3, ease: 'power2.out' }, 1.1)
+        .to(seam, { opacity: 1, scaleX: 8, duration: .3 }, 1.1)
+        .add(function () {
+          burst({ particleCount: 120, spread: 110, startVelocity: 30, origin: { y: .55 } });
+          setTimeout(function () { burst({ particleCount: 50, angle: 60, spread: 55, origin: { x: 0, y: .7 } }); burst({ particleCount: 50, angle: 120, spread: 55, origin: { x: 1, y: .7 } }); }, 250);
+        }, 1.45)
+        .to('.door.l', { rotationY: -112, duration: 1.3, ease: 'power3.inOut' }, 1.45)
+        .to('.door.r', { rotationY: 112, duration: 1.3, ease: 'power3.inOut' }, 1.45)
+        .to('.sign', { y: -40, opacity: 0, duration: .7, ease: 'power2.in' }, 1.7)
+        .to(flood, { opacity: 1, duration: .9, ease: 'power2.in' }, 1.75)
+        .to(opener, { scale: 1.3, opacity: 0, duration: .8, ease: 'power2.in', transformOrigin: '50% 60%' }, 2.45);
+      setTimeout(reveal, 2450);
     } else {
+      chime();
       opener.classList.add('open');
       setTimeout(function () { opener.remove(); }, 2000);
       setTimeout(reveal, 500);
     }
   }
-  function knockOnce() {
-    if (opened) return;
+  function knockOnce(e) {
+    if (opened || knocks >= NEED) return;
     knocks++;
+    var r = doorway.getBoundingClientRect();
+    var x = e && e.clientX ? e.clientX : r.left + r.width / 2, y = e && e.clientY ? e.clientY : r.top + r.height * .47;
+    knockSound(Math.min(1, .65 + knocks * .15));
+    if (navigator.vibrate) { try { navigator.vibrate(knocks < NEED ? 25 : [25, 50, 35]); } catch (er) {} }
+    if (dots[knocks - 1]) dots[knocks - 1].classList.add('on');
     if (G && !reduce) {
-      G.fromTo('.ring', { rotation: -28 }, { rotation: 0, duration: .7, ease: 'elastic.out(1, .35)' });
-      G.fromTo('.door', { x: 0 }, { x: 3, duration: .05, repeat: 3, yoyo: true, ease: 'none', clearProps: 'x' });
+      G.killTweensOf('.ring');
+      G.fromTo('.ring', { rotation: -50 }, { rotation: 0, duration: 1, ease: 'elastic.out(1.1, .28)' });
+      var push = 3 + knocks * 1.5;
+      G.timeline()
+        .to('.door.l', { rotationY: push, duration: .06, ease: 'power2.out' }, 0)
+        .to('.door.r', { rotationY: -push, duration: .06, ease: 'power2.out' }, 0)
+        .to('.door', { rotationY: 0, duration: .65, ease: 'elastic.out(1, .32)' }, .06);
+      G.fromTo(doorway, { x: 0 }, { x: 1.5 + knocks, duration: .035, repeat: 5, yoyo: true, ease: 'none', onComplete: function () { G.set(doorway, { x: 0 }); } });
+      G.to(seam, { opacity: knocks / NEED * .85, duration: .35 });
+      G.fromTo('.fan', { filter: 'brightness(' + (1 + knocks * .12) + ')' }, { filter: 'brightness(1)', duration: .8 });
+      G.fromTo(dots[knocks - 1], { scale: 1.9 }, { scale: 1, duration: .5, ease: 'back.out(3)' });
     }
-    if (knocks === 1) { knock.textContent = 'Once more'; }
-    else { setTimeout(openDoors, 250); }
+    ripple(x, y, true);
+    if (knocks < NEED) floatWord(x, y, knocks);   // the third knock gets answered by "Coming!" instead
+    burst({ particleCount: 8 + knocks * 6, spread: 75, startVelocity: 12 + knocks * 3, gravity: .9, ticks: 120, scalar: .5, origin: { x: x / innerWidth, y: y / innerHeight }, colors: ['#E8D09A', '#FBF1DA', '#C9A253', '#E7A3B3'] });
+    if (knocks < NEED) {
+      knockText.textContent = prompts[knocks];
+      if (G && !reduce) G.fromTo(knockText, { scale: 1.3, opacity: .4 }, { scale: 1, opacity: 1, duration: .5, ease: 'back.out(2.2)' });
+    } else {
+      setTimeout(openDoors, 280);
+    }
   }
-  doorway.addEventListener('click', knockOnce);
-  doorway.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); knockOnce(); } });
+  doorway.addEventListener('pointerdown', function (e) { e.preventDefault(); knockOnce(e); });
+  doorway.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); knockOnce(null); } });
   if (G && !reduce) {
     G.from('.sign', { y: -20, opacity: 0, duration: 1.1, ease: 'power3.out' });
     G.to('.ring', { rotation: 6, duration: 1.6, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 1.2 });
+    G.from('#knockBox', { opacity: 0, y: 10, duration: .8, delay: .9, ease: 'power3.out' });
   }
-  setTimeout(function () { if (!opened && knocks === 0) knock.textContent = 'Knock (tap the doors)'; }, 4000);
+  // a soft pulse on the knockers until she knocks for the first time
+  var hint = setInterval(function () {
+    if (opened || knocks > 0) { clearInterval(hint); return; }
+    [].slice.call(document.querySelectorAll('.ring')).forEach(function (el) { var b = el.getBoundingClientRect(); ripple(b.left + b.width / 2, b.top + b.height * .55, false); });
+  }, 2400);
+  setTimeout(function () { if (!opened && knocks === 0) knockText.textContent = 'Knock (tap the doors)'; }, 4500);
 
   /* ---------- ambience: warm light + drifting bougainvillea ---------- */
   var glowStarted = false;
