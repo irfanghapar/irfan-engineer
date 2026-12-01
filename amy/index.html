@@ -8,7 +8,7 @@
 <meta name="googlebot" content="noindex, nofollow, noarchive">
 <meta name="description" content="Penang, 4 to 6 December. The stay is booked.">
 <meta property="og:title" content="For Amy. Penang, 4 to 6 December.">
-<meta property="og:description" content="Three days, two nights, one island. All that’s missing is you.">
+<meta property="og:description" content="The stay is booked. All that’s missing is you.">
 <meta property="og:image" content="https://irfan.engineer/amy/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -103,8 +103,17 @@
 
   .card{ position:relative; z-index:1; background:var(--paper); border-radius:16px; overflow:hidden; box-shadow:0 30px 50px -26px rgba(33,82,78,.35), 0 10px 20px -12px rgba(33,82,78,.18), 0 0 0 1px var(--line); transition:transform .5s ease; }
   .card::before,.card::after{ content:""; position:absolute; right:calc(5.2rem - 11px); width:22px; height:22px; border-radius:50%; background:var(--bg); box-shadow:inset 0 0 0 1px var(--line); z-index:2; }
-  .card::before{ top:-11px; } .card::after{ bottom:-11px; }
+  .card::before{ top:calc(2.95rem + 6.6rem - 11px); } .card::after{ bottom:-11px; }
   .band{ background:var(--teal); color:#fff; font-size:.9rem; font-weight:500; padding:.75rem 1.15rem; background-image:linear-gradient(90deg, transparent 70%, rgba(243,210,122,.25)); }
+  .scene{ position:relative; height:6.6rem; overflow:hidden; border-bottom:1px solid var(--line); }
+  .scene svg{ display:block; width:100%; height:100%; }
+  .scene-tag{ position:absolute; left:.8rem; bottom:.55rem; font-family:"Instrument Serif", Georgia, serif; font-style:italic; font-size:1rem; line-height:1; color:#fff; text-shadow:0 1px 6px rgba(33,82,78,.55); }
+  .scene .waves{ animation:drift 9s linear infinite; }
+  .scene .boat{ animation:bob 3.2s ease-in-out infinite; transform-origin:200px 95px; transform-box:view-box; }
+  .scene .sunglow{ animation:glow 4s ease-in-out infinite; transform-origin:272px 62px; transform-box:view-box; }
+  @keyframes drift{ from{ transform:translateX(0); } to{ transform:translateX(-40px); } }
+  @keyframes bob{ 0%,100%{ transform:translate(0,0) rotate(-2deg); } 50%{ transform:translate(6px,1.5px) rotate(2deg); } }
+  @keyframes glow{ 0%,100%{ opacity:.75; transform:scale(1); } 50%{ opacity:1; transform:scale(1.08); } }
   .tbody{ display:grid; grid-template-columns:1fr 5.2rem; }
   .tmain{ padding:1.05rem 1.15rem 1.15rem; display:flex; flex-direction:column; }
   .kicker{ font-size:.82rem; color:var(--paper-muted); font-weight:500; }
@@ -269,13 +278,46 @@
 <main id="page">
   <div class="hero">
     <svg class="flora-top" aria-hidden="true"><use href="#sprig"/></svg>
-    <h1 class="salute">Amy,</h1>
-    <p class="intro">Three days, two nights, one island. I’ve sorted the stay and the drive. The rest we figure out together, starting with a few things only you can answer.</p>
+    <h1 class="salute">Hi Amy,</h1>
+    <p class="intro">The stay and the drive are sorted. The rest we figure out together, starting with a few things only you can answer.</p>
   </div>
 
   <section class="cardwrap">
     <div class="card" id="card">
       <div class="band">Your weekend</div>
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 360 120" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDEBCB"/><stop offset="1" stop-color="#F7CDB7"/></linearGradient>
+            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FCBC0"/><stop offset="1" stop-color="#3E8A83"/></linearGradient>
+            <radialGradient id="sunglow"><stop offset="0" stop-color="#FFE7A3" stop-opacity=".9"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="360" height="120" fill="url(#sky)"/>
+          <circle class="sunglow" cx="272" cy="62" r="34" fill="url(#sunglow)"/>
+          <circle cx="272" cy="62" r="13" fill="#F6C25B"/>
+          <path d="M0 74 C 30 52, 58 46, 92 56 C 118 40, 150 30, 186 48 C 212 40, 236 50, 262 66 L 360 70 L 360 88 L 0 88 Z" fill="#A9CBB1"/>
+          <path d="M0 80 C 40 64, 76 62, 110 70 C 140 60, 176 58, 206 70 C 236 64, 266 72, 300 78 L 360 80 L 360 90 L 0 90 Z" fill="#86B596"/>
+          <g fill="#F3ECDF" stroke="#C9BFAE" stroke-width=".8">
+            <rect x="28" y="52" width="12" height="32"/><rect x="44" y="44" width="14" height="40"/><rect x="62" y="56" width="11" height="28"/>
+            <rect x="118" y="48" width="13" height="36"/><rect x="135" y="58" width="10" height="26"/>
+          </g>
+          <g stroke="#C9BFAE" stroke-width=".7">
+            <path d="M31 58h6M31 64h6M31 70h6M31 76h6M47 50h8M47 56h8M47 62h8M47 68h8M47 74h8M65 62h5M65 68h5M65 74h5M121 54h7M121 60h7M121 66h7M121 72h7M138 64h4M138 70h4"/>
+          </g>
+          <rect y="84" width="360" height="36" fill="url(#sea)"/>
+          <path d="M250 86 L 296 86 L 288 90 L 258 90 Z" fill="#FFE2A0" opacity=".55"/>
+          <g class="waves" fill="none" stroke="#E6F4F0" stroke-width="1.3" stroke-linecap="round" opacity=".7">
+            <path d="M-40 96 q 10 -3 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0"/>
+            <path d="M-30 108 q 12 -3 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0" opacity=".6"/>
+          </g>
+          <g class="boat">
+            <path d="M188 92 L 214 92 L 209 98 L 193 98 Z" fill="#C9467F"/>
+            <path d="M200 92 L 200 78 L 210 90 Z" fill="#FBF1DA"/>
+            <path d="M200 78 L 200 92" stroke="#22302E" stroke-width=".8"/>
+          </g>
+        </svg>
+        <span class="scene-tag">Tanjung Bungah</span>
+      </div>
       <div class="tbody">
         <div class="tmain">
           <div class="kicker">Stay</div>
@@ -284,7 +326,7 @@
           <dl>
             <dt>Dates</dt><dd>Fri 4 to Sun 6 December</dd>
             <dt>Nights</dt><dd>Two</dd>
-            <dt>Pickup</dt><dd>Kolej Ungku Omar, UPSI, around 11</dd>
+            <dt>Pickup</dt><dd>Kolej Ungku Omar, UPSI, between 11 and 12</dd>
           </dl>
           <div class="stamp">BOOKED<small>4–6 DEC 2026</small></div>
         </div>
@@ -298,7 +340,7 @@
 
   <section class="lede">
     <p>The stay is booked. The tank is full. All that’s missing is you, on Friday.</p>
-    <p class="count" id="count">Pickup’s Friday around 11.</p>
+    <p class="count">I’ll be outside Kolej Ungku Omar on Friday, somewhere between 11 and 12.</p>
   </section>
 
   <section class="snaps-wrap">
@@ -316,39 +358,39 @@
     <ol class="stops">
       <li class="stop day"><h3>Friday</h3></li>
       <li class="stop">
-        <span class="when">Around 11</span>
+        <span class="when">Between 11 and 12</span>
         <h3>I pick you up.</h3>
         <p>Kolej Ungku Omar, UPSI. I’ll text when I’m outside.</p>
       </li>
       <li class="stop">
-        <span class="when">Midday</span>
+        <span class="when">Straight after</span>
         <h3>Up north.</h3>
         <p>About three and a half hours on the highway. You’re in charge of the music.</p>
       </li>
       <li class="stop">
-        <span class="when">After 3</span>
+        <span class="when">Around 3, maybe half past</span>
         <h3>Check in.</h3>
         <p>Tanjung Point in Tanjung Bungah. Drop the bags, then go find the sea.</p>
       </li>
       <li class="stop">
-        <span class="when">Night</span>
+        <span class="when">Once the sun goes down</span>
         <h3>First dinner on the island.</h3>
         <p>Somewhere local. I’ll find somewhere good.</p>
       </li>
       <li class="stop day"><h3>Saturday</h3></li>
       <li class="stop">
-        <span class="when">All day</span>
+        <span class="when">From whenever we wake up</span>
         <h3>Your day.</h3>
         <p>Whatever you pick below. I’ll plan around it.</p>
       </li>
       <li class="stop day"><h3>Sunday</h3></li>
       <li class="stop">
-        <span class="when">Before 11</span>
+        <span class="when">Before 11, sadly</span>
         <h3>Check out.</h3>
         <p>Slow breakfast first. No rush.</p>
       </li>
       <li class="stop">
-        <span class="when">Afternoon</span>
+        <span class="when">In the afternoon</span>
         <h3>Back to UPSI.</h3>
         <p>I’ll drop you at college. Probably sunburnt, definitely full.</p>
       </li>
@@ -422,7 +464,6 @@
     try { fetch('https://ntfy.sh/' + NOTIFY_TOPIC, { method: 'POST', body: text, keepalive: true }).catch(function () {}); } catch (e) {}
   }
 
-  var T = new Date('2026-12-04T11:00:00+08:00').getTime();
   var $ = function (s) { return document.querySelector(s); };
   var G = window.gsap || null;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -533,25 +574,6 @@
     document.addEventListener('visibilitychange', function () { running = !document.hidden; if (running) { last = performance.now(); requestAnimationFrame(frame); } });
     requestAnimationFrame(frame);
   }
-
-  /* ---------- countdown ---------- */
-  var count = $('#count');
-  function tick() {
-    var d = T - Date.now(), txt;
-    if (d > 36e5) {
-      var h = Math.floor(d / 36e5), m = Math.floor(d % 36e5 / 6e4), days = Math.floor(h / 24), hr = h % 24;
-      if (days >= 1) txt = 'Pickup’s Friday around 11. That’s in ' + days + (days > 1 ? ' days' : ' day') + (hr ? ' and ' + hr + (hr === 1 ? ' hour' : ' hours') : '') + '.';
-      else txt = 'Pickup’s around 11. That’s in ' + h + 'h ' + (m < 10 ? '0' : '') + m + 'm.';
-    } else if (d > 6e4) {
-      var mm = Math.ceil(d / 6e4); txt = 'Pickup’s in ' + mm + (mm > 1 ? ' minutes' : ' minute') + '.';
-    } else if (d > -50 * 36e5) {
-      txt = 'We’re on the island.';
-    } else {
-      txt = 'That was Penang.';
-    }
-    count.textContent = txt;
-  }
-  tick(); setInterval(tick, 15000);
 
   /* ---------- card tilt (desktop) ---------- */
   var card = $('#card');
