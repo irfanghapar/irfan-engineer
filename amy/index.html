@@ -366,7 +366,6 @@
       <div class="tu"><span class="tn" id="tM">00</span><span class="tl" id="tMl">minutes</span></div>
       <div class="tu"><span class="tn" id="tS">00</span><span class="tl" id="tSl">seconds</span></div>
     </div>
-    <p class="count" id="tword">until I’m outside Kolej Ungku Omar on Friday. Somewhere between 11 and 12, give or take a traffic jam.</p>
   </section>
 
   <section class="snaps-wrap">
@@ -706,7 +705,7 @@
     setU('D', Math.floor(s / 86400)); setU('H', Math.floor(s % 86400 / 3600), true); setU('M', Math.floor(s % 3600 / 60), true); setU('S', s % 60, true);
     if (now >= PICKUP) {
       timer.classList.add('done');
-      tWord.textContent = now < PICKUP + 90 * 60e3 ? 'Any minute now. I’m on my way to Kolej Ungku Omar.'
+      if (tWord) tWord.textContent = now < PICKUP + 90 * 60e3 ? 'Any minute now. I’m on my way to Kolej Ungku Omar.'
         : now < HOME ? 'We’re on the island.' : 'That was Penang. Thank you for coming.';
     }
   }
