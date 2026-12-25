@@ -8,6 +8,7 @@
 @font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url(/v2/fonts/instrument-sans-latin-wdth-normal.woff2) format("woff2")}
 @font-face{font-family:Rajdhani;font-style:normal;font-weight:500;font-display:swap;src:url(/v2/fonts/rajdhani-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:Rajdhani;font-style:normal;font-weight:600;font-display:swap;src:url(/v2/fonts/rajdhani-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Caveat;font-style:normal;font-weight:700;font-display:swap;src:url(/v2/fonts/caveat-latin-700-normal.woff2) format("woff2")}
 /* fonts:end */
 /* Fallback sized to match, so text does not jump when the real font arrives. */
 @font-face{font-family:"Instrument Sans Fallback";src:local("Arial"),local("Liberation Sans"),local("Roboto");size-adjust:102.56%;ascent-override:94.58%;descent-override:24.38%;line-gap-override:0%}
@@ -29,6 +30,9 @@
   --sans:"Instrument Sans","Instrument Sans Fallback",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --disp:"Instrument Sans","Instrument Sans Narrow Fallback",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --num:Rajdhani,"Instrument Sans","Instrument Sans Fallback",system-ui,sans-serif;
+  /* the pen: handwriting for the notes scribbled over the page */
+  --hand:Caveat,"Bradley Hand","Segoe Print","Comic Sans MS",cursive;
+  --squig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 9' preserveAspectRatio='none'%3E%3Cpath d='M2 5.500c7-5 11 4 18 0s11-5 18-.500 11 4 18 0 11-4.500 18-.500 11 3.500 26-1' fill='none' stroke='%23000' stroke-width='2.600' stroke-linecap='round'/%3E%3C/svg%3E");
   --gut:20px;--lane:150px;--wrap:1120px;--bar:56px;--badge-w:164px;
   --bar-h:calc(var(--bar) + env(safe-area-inset-top,0px));
   color-scheme:light;
@@ -120,19 +124,19 @@ svg .fw{fill:var(--paper);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:rou
 .hero{position:relative;margin-top:calc(-1*var(--bar-h));overflow:hidden}
 .mid{position:relative;z-index:5;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:0 var(--gut)}
 .left-sidebar{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;padding-top:calc(var(--bar-h) + 4px)}
-.left-sidebar .heading{margin:0 0 20px}
-.box-status{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px 0 11px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:13.5px;font-weight:500;white-space:nowrap}
-.box-status i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 24%,transparent)}
+/* empty now, but its 30px keeps the badge exactly where the lanyard code expects it */
+.left-sidebar .heading{min-height:30px;margin:0 0 20px}
 /* The slot is sized exactly as lanyard.js will size it, so nothing jumps when the badge drops in. */
 .left-sidebar .image{width:100%;height:calc(var(--badge-w)*1.42);margin-top:max(0px,calc(var(--badge-w)*.14 + 6px - 20px));display:flex;justify-content:center;align-items:flex-start}
 .left-sidebar .avatar{width:100%;max-width:var(--badge-w);border-radius:16px;background:var(--soft)}
 .js:not(.nolan) .left-sidebar .avatar{visibility:hidden}
-.lanhint{margin-top:14px;font-size:13px;line-height:1.3;color:var(--mute);text-align:center}
+.lanhint{display:flex;align-items:center;justify-content:center;gap:2px;margin-top:9px;font-size:21px;transform:rotate(-2deg)}
+.lanhint .doo{width:15px;height:21px;margin:-8px 4px 0 0;transform:rotate(-10deg)}
 .copy{width:100%;max-width:640px;text-align:center;padding:20px 0 0}
 /* sized so the second line, "I am Irfan Ghapar." (6.4em wide, 6.5em in the fallback face), stays on one line inside the 20px gutters */
 h1{font:600 clamp(40px,calc((100vw - 40px)/6.9),60px)/1 var(--disp);font-stretch:84%;letter-spacing:-.025em;margin:0 0 14px}
 .lead{font-size:clamp(17px,2.2vw,19px);line-height:1.5;max-width:30em;margin-inline:auto;color:var(--mute);text-wrap:pretty}
-.role{display:inline-block;white-space:nowrap;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--pop);text-decoration-thickness:2px;text-underline-offset:5px;transition:opacity .25s}
+.role{display:inline-block;white-space:nowrap;font-weight:600;color:var(--ink);text-decoration:underline wavy;text-decoration-color:var(--pop);text-decoration-thickness:1.5px;text-underline-offset:6px;transition:opacity .25s}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
 
 /* where the walk starts */
@@ -303,19 +307,6 @@ html:not(.js) .frdots{display:none}
 .real figcaption{padding:8px 12px;border-top:1px solid var(--line);background:var(--paper);font-size:13px;font-weight:500;line-height:1.3;color:var(--mute)}
 
 /* stop 4: websites */
-.screens{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:28px}
-@media (min-width:760px){.screens{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
-.screen{position:relative;margin:0;border-radius:18px;overflow:hidden;background:#0d0d0d}
-.screen img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.screen figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:30px 16px 13px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-size:14px;line-height:1.3}
-.screen figcaption b{font-weight:600;font-size:15.5px}
-.screen figcaption span{color:rgba(255,255,255,.76)}
-/* one featured site: Fynecta's own share card, whole on phones, trimmed to a band on wide screens */
-.screens.one .screen{background:#070a12}
-.screens.one .screen a{display:block}
-.screens.one .screen img{display:block;aspect-ratio:1200/630}
-.screens.one .screen figcaption{position:static;padding:12px 16px 14px;background:none;border-top:1px solid rgba(255,255,255,.1)}
-@media (min-width:760px){.screens.one{grid-template-columns:minmax(0,1fr)}.screens.one .screen img{aspect-ratio:21/9;object-position:50% 100%}}
 .tabs{display:inline-flex;max-width:100%;gap:2px;padding:3px;border:1px solid var(--line);border-radius:13px;background:var(--soft)}
 .tabs button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border:0;border-radius:10px;background:none;font:500 14.5px/1 var(--sans);color:var(--mute);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .tabs button b{font:600 15.5px/1 var(--num)}
@@ -324,7 +315,7 @@ html:not(.js) .frdots{display:none}
 .sites{list-style:none;margin:0;padding:0}
 .sites li{break-inside:avoid;border-bottom:1px solid var(--line)}
 .sites li:first-child{border-top:1px solid var(--line)}
-.site{display:grid;grid-template-columns:auto minmax(0,1fr) 18px;grid-template-areas:"nm url ar" "ds ds ar";align-items:center;column-gap:10px;min-height:66px;padding:11px 2px;text-decoration:none}
+.site{display:grid;grid-template-columns:34px auto minmax(0,1fr) 18px;grid-template-areas:"fav nm url ar" "fav ds ds ar";align-items:center;column-gap:10px;min-height:66px;padding:11px 2px;text-decoration:none}
 .nm{grid-area:nm;align-self:end;font-weight:600;font-size:16.5px;line-height:1.25}
 .ds{grid-area:ds;align-self:start;font-size:14px;line-height:1.35;color:var(--mute)}
 .url{display:none;grid-area:url;align-self:end;padding-bottom:1.5px;font-size:13.5px;line-height:1.25;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -379,7 +370,8 @@ html:not(.js) .frdots{display:none}
 .also{max-width:820px}
 .clogo{display:grid;place-items:center;width:48px;height:48px;margin-bottom:16px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
 .clogo.full{border:0}
-.clogo.mono{font:600 17px/1 var(--num);letter-spacing:.02em;color:#1b1a17}
+.clogo.wide{display:block;width:112px;height:auto;padding:4px 7px}
+.clogo.wide img{display:block;width:100%;height:auto}
 .clogo.full img{width:100%;height:100%;object-fit:cover}
 .see{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:15px;font-weight:500;text-decoration:underline;text-decoration-color:var(--pop);text-decoration-thickness:1.5px;text-underline-offset:4px}
 @media (hover:hover){a.cert:hover{border-color:var(--ink)}}
@@ -611,3 +603,71 @@ button.tag:active{transform:scale(.94)}
 /* confetti for the secret word */
 .conf{position:fixed;top:-24px;z-index:70;width:9px;height:14px;border-radius:2px;background:var(--pop);pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(112vh) rotate(540deg)}}
+
+/* ============================================================
+   The pen. A hand-drawn layer over the clean base: handwritten
+   notes, doodle arrows, squiggles, stamps and sticker buttons.
+   Everything here follows the accent ("pen") colour.
+   ============================================================ */
+.hand{font:700 21px/1.05 var(--hand);letter-spacing:.01em;color:var(--pop)}
+.doo{flex:none;fill:none;stroke:var(--pop);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+
+/* website rows: each site's own logo */
+.fav{grid-area:fav;display:block;width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:#fff;object-fit:cover}
+.fav.mono{display:grid;place-items:center;background:var(--soft);font:700 24px/1 var(--hand);color:var(--pop)}
+
+/* "open to opportunities", scribbled beside the name.
+   It hangs under the name where the lanyard strap would otherwise cross it, and sits on the bar where there is room. */
+.avail{position:absolute;left:max(var(--gut),env(safe-area-inset-left,0px));top:calc(var(--bar-h) - 10px);z-index:1;display:flex;align-items:flex-start;gap:4px;margin:0 0 0 4px;transform:rotate(-4deg);transform-origin:0 0;pointer-events:none;transition:opacity .2s,visibility .2s}
+.avail .hand{font-size:20px;line-height:.9}
+.avail .up{width:14px;height:20px;margin:-9px 1px 0 0;transform:rotate(-22deg)}
+.avail .lf{display:none}
+.avail i{position:relative;flex:none;width:8px;height:8px;margin-top:5px;border-radius:50%;background:var(--ok)}
+.avail i::after{content:"";position:absolute;inset:-4px;border:1.5px solid var(--ok);border-radius:50%;opacity:0}
+@media (prefers-reduced-motion:no-preference){.avail i::after{animation:ping 2.6s ease-out infinite}}
+@keyframes ping{0%{transform:scale(.5);opacity:.75}70%,100%{transform:scale(1.5);opacity:0}}
+@media (min-width:900px) and (max-width:1209px){.bar.stuck .avail{opacity:0;visibility:hidden}}
+@media (min-width:1210px){
+  .avail{position:static;align-items:center;gap:7px;margin:0 0 0 2px;transform:rotate(-2deg);transform-origin:0 50%;pointer-events:auto}
+  .avail br{display:none}
+  .avail .hand{font-size:22px;line-height:1}
+  .avail .up{display:none}
+  .avail .lf{display:block;width:30px;height:18px}
+  .avail i{margin:2px 0 0}
+}
+
+/* hero */
+.hi-note{display:inline-block;margin:0 0 6px;font-size:25px;transform:rotate(-3deg)}
+@media (min-width:821px){.hi-note{font-size:28px;margin:0 0 8px 2px;transform-origin:0 100%}}
+
+/* a short pen flick under every section heading, drawn when its stamp lands */
+.sh h2::after{content:"";display:block;width:104px;height:9px;margin-top:9px;background:var(--pop);-webkit-mask:var(--squig) 0 0/100% 100% no-repeat;mask:var(--squig) 0 0/100% 100% no-repeat}
+.js .stop .sh h2::after{clip-path:inset(0 100% 0 0);transition:clip-path .8s cubic-bezier(.3,.7,.2,1) .25s}
+.js .stopmark.on+.sh h2::after,.js .stopmark.flag+.sh h2::after{clip-path:inset(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.js .stop .sh h2::after{transition:none}}
+
+/* stops: a dashed ring waits for its stamp, numbers are written in */
+.stopmark:not(.on):not(.flag),.slot:not(.on){border-style:dashed;border-color:var(--mute)}
+.stopmark b,.slot b{font:700 25px/1 var(--hand);color:var(--pop)}
+.chip{border:1.5px dashed var(--ink);transform:rotate(1.5deg)}
+.chipn{font:700 23px/1 var(--hand);letter-spacing:0}
+.democap{font:700 20px/1 var(--hand);color:var(--pop)}
+
+/* speech bubbles */
+.say,.docksay{max-width:200px;padding:7px 12px 8px;border:1.5px solid var(--ink);border-radius:15px 13px 16px 12px/13px 16px 12px 15px;background:var(--paper);color:var(--ink);font:700 19px/1.08 var(--hand);box-shadow:2px 3px 0 var(--ink)}
+.say::after,.docksay::after{bottom:-6px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);border-radius:0 0 3px 0;background:var(--paper)}
+.bubble{border:1.5px solid var(--ink);border-radius:16px 14px 17px 13px/14px 17px 13px 16px;font:700 21px/1.1 var(--hand);box-shadow:2px 3px 0 var(--ink)}
+.bubble::before{left:-6.500px;border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+@media (min-width:1100px){.bubble::before{left:50%;bottom:-6.500px;border-left:0;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}}
+
+/* sticker buttons: an ink edge that presses down */
+.btn{border:1.5px solid var(--ink);box-shadow:0 3px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .15s}
+.btn.fill{box-shadow:0 3px 0 var(--pop)}
+@media (hover:hover){
+  .btn:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--ink)}
+  .btn.fill:hover{box-shadow:0 4px 0 var(--pop)}
+}
+.btn:active,.btn.fill:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+
+/* the two things you can play with get a comic-book edge */
+.proj{border:1.5px solid var(--ink);box-shadow:5px 6px 0 var(--ink)}

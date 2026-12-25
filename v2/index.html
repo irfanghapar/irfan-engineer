@@ -45,7 +45,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 </style>
 <link rel="stylesheet" href="/wp-content/themes/irfanghapar/css/lanyard.css?v=20261221">
 <!-- CSS and JS are cached for a year by vercel.json: bump ?v= whenever one of them changes. -->
-<link rel="stylesheet" href="/v2/site.css?v=20261225d">
+<link rel="stylesheet" href="/v2/site.css?v=20261226a">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -79,7 +79,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
     "@id": "https://irfan.engineer/#person"
    },
    "dateCreated": "2025-07-05T14:16:13+00:00",
-   "dateModified": "2026-12-25T20:18:50+08:00",
+   "dateModified": "2026-12-26T01:25:15+08:00",
    "primaryImageOfPage": {
     "@type": "ImageObject",
     "url": "https://irfan.engineer/v2/img/irfan-ghapar-software-engineer.jpg",
@@ -200,15 +200,6 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
     "https://threads.com/irfanghapar",
     "https://dev.to/irfanghapar"
    ]
-  },
-  {
-   "@type": "Organization",
-   "@id": "https://fynecta.io/#organization",
-   "name": "Fynecta",
-   "url": "https://fynecta.io",
-   "founder": {
-    "@id": "https://irfan.engineer/#person"
-   }
   }
  ]
 }
@@ -238,6 +229,10 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <symbol id="xx" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
 <symbol id="ck" viewBox="0 0 16 16"><path d="M3.500 8.500l3 3 6-7"/></symbol>
 <symbol id="fl" viewBox="0 0 16 16"><path d="M4 14V2.500M4 3h8.500l-2.500 3 2.500 3H4"/></symbol>
+<!-- a pen-drawn arrow, pointing left -->
+<symbol id="d-arw" viewBox="0 0 40 24"><path d="M37 5.500C28 16 16 18 5 12.500"/><path d="M12 5.500 4.500 12.500l9.500 4"/></symbol>
+<!-- and one pointing up -->
+<symbol id="d-up" viewBox="0 0 22 30"><path d="M15.500 28C7 23 4.500 13 9.500 4"/><path d="M2.500 10.500 9.500 3.500l6.500 6"/></symbol>
 </defs></svg>
 
 <header class="bar" id="bar">
@@ -245,6 +240,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
     <svg class="logo" viewBox="28 28 94 99" aria-hidden="true"><path fill="currentColor" d="M118.746 112.945 98.609 78.074 89.730 93.469l15.680 27.168c1.418 2.453 4.004 3.851 6.668 3.851 1.305 0 2.629-.340 3.836-1.039 3.703-2.133 4.949-6.820 2.832-10.504Z"/><path fill="currentColor" d="m104.617 58.918-8.539 14.793-8.898 15.394-13.750 23.820c-4.121 7.141-11.809 11.583-20.043 11.583-8.371 0-15.871-4.324-20.063-11.582-4.195-7.235-4.195-15.906 0-23.160L57.391 48.113c2.492-4.328 6.968-6.914 11.957-6.914 4.988 0 9.465 2.586 11.976 6.914l.871 1.512 2.493 4.305-8.899 15.398-6.441-11.144L46.680 97.457c-2.024 3.492-.680 6.590 0 7.762.680 1.172 2.683 3.894 6.722 3.894 2.762 0 5.348-1.492 6.707-3.894l18.192-31.508 8.898-15.398 4.082-7.082c2.133-3.684 6.836-4.950 10.524-2.817 3.683 2.117 4.949 6.820 2.812 10.504Z"/><path fill="currentColor" d="M100.879 40.633c4.117 9.273 17.851 3.590 14.223-5.895-4.137-9.258-17.872-3.570-14.223 5.895Z"/></svg>
     <span>irfan.engineer</span>
   </a>
+  <p class="avail"><svg class="doo up" viewBox="0 0 22 30" aria-hidden="true"><use href="#d-up"/></svg><svg class="doo lf" viewBox="0 0 40 24" aria-hidden="true"><use href="#d-arw"/></svg><span class="hand">open to <br>opportunities</span><i aria-hidden="true"></i></p>
   <nav class="nav" aria-label="Sections">
     <a href="#built">Work</a>
     <a href="#websites">Websites</a>
@@ -271,14 +267,15 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <!-- ============ STOP 1: hello ============ -->
 <section class="hero" id="hello" data-stop="1" data-name="Hello" data-say="Poke me, then scroll">
   <div class="mid">
-    <!-- The lanyard badge (js/lanyard.js) builds itself from this block: it needs .left-sidebar, .heading .box-status and .image > img.avatar. -->
+    <!-- The lanyard badge (js/lanyard.js) builds itself from this block: it needs .left-sidebar, .heading and .image > img.avatar. The status pill it also knows about now lives beside the name in the top bar. -->
     <aside class="left-sidebar" aria-label="Irfan's ID badge">
-      <div class="heading"><span class="box-status"><i aria-hidden="true"></i>Open to opportunities</span></div>
+      <div class="heading"></div>
       <div class="image"><img class="avatar" src="/wp-content/themes/irfanghapar/images/avatar/avatar-full.png" alt="Irfan Ghapar" width="250" height="250" fetchpriority="high" decoding="async"></div>
-      <p class="lanhint" aria-hidden="true">Drag the badge, or tap it to flip</p>
+      <p class="lanhint hand" aria-hidden="true"><svg class="doo" viewBox="0 0 22 30"><use href="#d-up"/></svg>drag me, flip me</p>
     </aside>
 
     <div class="copy">
+      <p class="hand hi-note" aria-hidden="true">hello, hello!</p>
       <h1>Hey Everyone,<br>I am Irfan Ghapar.</h1>
       <p class="lead">Bridging the gap between Complex Systems and Human Experience. I do
         <span class="vh">Full Stack, Fintech, React and Next.js, and DevOps.</span>
@@ -340,7 +337,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
   <span class="stopmark" aria-hidden="true"><b>3</b><svg><use href="#ck"/></svg></span>
   <header class="sh">
     <h2>Things I’ve built</h2>
-    <p class="intro">Three side projects, two of them live. Have a play with each one.</p>
+    <p class="intro">Two side projects. Have a play with each one.</p>
     <svg class="spot" viewBox="0 -34 120 170" aria-hidden="true"><use href="#base"/><g class="pose">
       <circle class="ff" cx="52" cy="49" r="2.400"/><circle class="ff" cx="68" cy="49" r="2.400"/>
       <path class="f" d="M56 57h8"/>
@@ -351,19 +348,6 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
   </header>
 
   <div class="projects">
-    <article class="proj wide">
-      <div class="demo fy">
-        <svg id="fysvg" viewBox="0 0 320 168" role="img" aria-label="A sample candlestick chart with a buy and a sell marker"><path class="fyline" d="M20 118l30-24 26 14 30-40 28 18 32-36 30 20 34-40 30 16 30-22"/></svg>
-        <div class="demobar"><p class="democap">Sample data, not live prices</p><button type="button" class="demobtn" id="fygo">New candles</button></div>
-      </div>
-      <div class="projin">
-        <h3>Fynecta</h3>
-        <p class="rolel">Technical founder</p>
-        <p>An intelligent terminal for global markets. Live trading signals, market news and managed portfolios that strategies trade for you, across crypto, currencies and commodities.</p>
-        <ul class="tags"><li>Trading signals</li><li>Go</li><li>Web app</li></ul>
-        <a class="btn" href="https://fynecta.io" target="_blank" rel="noopener">Open fynecta.io<svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a>
-      </div>
-    </article>
 
     <article class="proj">
       <div class="demo nt" id="nt">
@@ -436,13 +420,6 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
     </g></svg>
   </header>
 
-  <div class="screens one">
-    <figure class="screen">
-      <a href="https://fynecta.io" target="_blank" rel="noopener"><img src="/v2/img/w-fynecta-1200.webp" srcset="/v2/img/w-fynecta-640.webp 640w, /v2/img/w-fynecta-1200.webp 1200w" sizes="(max-width:759px) 92vw, 880px" width="1200" height="630" alt="Fynecta. Pick a portfolio. Let Fynecta AI trade. AI-managed crypto and commodities portfolios, at fynecta.io." loading="lazy" decoding="async"></a>
-      <figcaption><b>Fynecta</b><span>Trading terminal for global markets</span></figcaption>
-    </figure>
-  </div>
-
   <div class="tabs" role="tablist" aria-label="Filter the websites">
     <button type="button" role="tab" id="tab-all" data-f="all" aria-selected="true" aria-controls="sitepanel">All <b>18</b></button>
     <button type="button" role="tab" id="tab-client" data-f="client" aria-selected="false" aria-controls="sitepanel" tabindex="-1">Client work <b>9</b></button>
@@ -451,25 +428,25 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 
   <div id="sitepanel" role="tabpanel" aria-labelledby="tab-all">
     <ul class="sites">
-      <li data-g="client"><a class="site" href="https://aegismarketing.com.my" target="_blank" rel="noopener"><span class="nm">Aegis Marketing</span><span class="ds">Roofing sheet supplier, Puchong</span><span class="url">aegismarketing.com.my</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
-      <li data-g="client"><a class="site" href="https://rlchambers.com.my" target="_blank" rel="noopener"><span class="nm">Rhu Law Chambers</span><span class="ds">Boutique law firm, Kuala Lumpur</span><span class="url">rlchambers.com.my</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
-      <li data-g="client"><a class="site" href="https://mdeelicious.com" target="_blank" rel="noopener"><span class="nm">M’Deelicious</span><span class="ds">Penang char koay teow sauces and sambal</span><span class="url">mdeelicious.com</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
-      <li data-g="client"><a class="site" href="https://advanceautomationbrunei.com" target="_blank" rel="noopener"><span class="nm">Advance Automation</span><span class="ds">Automation company, Brunei</span><span class="url">advanceautomationbrunei.com</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
-      <li data-g="client"><a class="site" href="https://91uniform.com" target="_blank" rel="noopener"><span class="nm">91 Uniform</span><span class="ds">Workwear and uniform supplier</span><span class="url">91uniform.com</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
-      <li data-g="client"><a class="site" href="https://protechsolutions.company" target="_blank" rel="noopener"><span class="nm">Protech Solutions</span><span class="ds">Industrial support services, Brunei</span><span class="url">protechsolutions.company</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
-      <li data-g="client"><div class="site off"><span class="nm">V ACT Management</span><span class="ds">Company secretary firm, Kuala Lumpur</span><span class="url">Website</span></div></li>
-      <li data-g="client"><div class="site off"><span class="nm">V ACT client portal</span><span class="ds">Document collection and reminders</span><span class="url">Client portal</span></div></li>
-      <li data-g="client"><div class="site off"><span class="nm">MUGIS Registry</span><span class="ds">Upper GI cancer registry</span><span class="url">Web app</span></div></li>
+      <li data-g="client"><a class="site" href="https://aegismarketing.com.my" target="_blank" rel="noopener"><img class="fav" src="/v2/img/s-aegis.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">Aegis Marketing</span><span class="ds">Roofing sheet supplier, Puchong</span><span class="url">aegismarketing.com.my</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+      <li data-g="client"><a class="site" href="https://rlchambers.com.my" target="_blank" rel="noopener"><img class="fav" src="/v2/img/s-rlc.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">Rhu Law Chambers</span><span class="ds">Boutique law firm, Kuala Lumpur</span><span class="url">rlchambers.com.my</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+      <li data-g="client"><a class="site" href="https://mdeelicious.com" target="_blank" rel="noopener"><img class="fav" src="/v2/img/s-mdee.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">M’Deelicious</span><span class="ds">Penang char koay teow sauces and sambal</span><span class="url">mdeelicious.com</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+      <li data-g="client"><a class="site" href="https://advanceautomationbrunei.com" target="_blank" rel="noopener"><img class="fav" src="/v2/img/s-aab.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">Advance Automation</span><span class="ds">Automation company, Brunei</span><span class="url">advanceautomationbrunei.com</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+      <li data-g="client"><a class="site" href="https://91uniform.com" target="_blank" rel="noopener"><img class="fav" src="/v2/img/s-91uniform.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">91 Uniform</span><span class="ds">Workwear and uniform supplier</span><span class="url">91uniform.com</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+      <li data-g="client"><a class="site" href="https://protechsolutions.company" target="_blank" rel="noopener"><img class="fav" src="/v2/img/s-protech.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">Protech Solutions</span><span class="ds">Industrial support services, Brunei</span><span class="url">protechsolutions.company</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+      <li data-g="client"><div class="site off"><img class="fav" src="/v2/img/s-vact.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">V ACT Management</span><span class="ds">Company secretary firm, Kuala Lumpur</span><span class="url">Website</span></div></li>
+      <li data-g="client"><div class="site off"><img class="fav" src="/v2/img/s-vact.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">V ACT client portal</span><span class="ds">Document collection and reminders</span><span class="url">Client portal</span></div></li>
+      <li data-g="client"><div class="site off"><img class="fav" src="/v2/img/s-mugis.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">MUGIS Registry</span><span class="ds">Upper GI cancer registry</span><span class="url">Web app</span></div></li>
 
-      <li data-g="hf" class="brk"><a class="site" href="https://fynecta.io" target="_blank" rel="noopener"><span class="nm">Fynecta</span><span class="ds">Trading terminal for global markets</span><span class="url">fynecta.io</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
-      <li data-g="hf"><a class="site" href="https://moometrics.io" target="_blank" rel="noopener"><span class="nm">MooMetrics</span><span class="ds">Market data and crypto analytics</span><span class="url">moometrics.io</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
-      <li data-g="hf"><a class="site" href="https://polarythm.com" target="_blank" rel="noopener"><span class="nm">Polarythm</span><span class="ds">AI-powered business intelligence</span><span class="url">polarythm.com</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
-      <li data-g="hf"><a class="site" href="https://heifereum.com" target="_blank" rel="noopener"><span class="nm">Heifereum</span><span class="ds">Crypto research and tokenization</span><span class="url">heifereum.com</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
-      <li data-g="hf"><a class="site" href="https://on-chains.online" target="_blank" rel="noopener"><span class="nm">On-Chains Online</span><span class="ds">Stablecoin and token dashboard</span><span class="url">on-chains.online</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
-      <li data-g="hf"><a class="site" href="https://kapitantandoorihouse.com" target="_blank" rel="noopener"><span class="nm">Kapitan Tandoori House</span><span class="ds">Indian restaurant and catering</span><span class="url">kapitantandoorihouse.com</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
-      <li data-g="hf"><div class="site off"><span class="nm">NuuhaBeauty admin</span><span class="ds">Store admin panel</span><span class="url">Admin panel</span></div></li>
-      <li data-g="hf"><div class="site off"><span class="nm">Dialektika</span><span class="ds">AI content intelligence</span><span class="url">Web app</span></div></li>
-      <li data-g="hf"><div class="site off"><span class="nm">MetaLedger</span><span class="ds">Digital asset platform</span><span class="url">Web app</span></div></li>
+      <li data-g="hf" class="brk"><a class="site" href="https://fynecta.io" target="_blank" rel="noopener"><img class="fav" src="/v2/img/s-fynecta.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">Fynecta</span><span class="ds">Trading terminal for global markets</span><span class="url">fynecta.io</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+      <li data-g="hf"><a class="site" href="https://moometrics.io" target="_blank" rel="noopener"><img class="fav" src="/v2/img/s-moometrics.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">MooMetrics</span><span class="ds">Market data and crypto analytics</span><span class="url">moometrics.io</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+      <li data-g="hf"><a class="site" href="https://polarythm.com" target="_blank" rel="noopener"><img class="fav" src="/v2/img/s-polarythm.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">Polarythm</span><span class="ds">AI-powered business intelligence</span><span class="url">polarythm.com</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+      <li data-g="hf"><a class="site" href="https://heifereum.com" target="_blank" rel="noopener"><img class="fav" src="/v2/img/s-heifereum.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">Heifereum</span><span class="ds">Crypto research and tokenization</span><span class="url">heifereum.com</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+      <li data-g="hf"><a class="site" href="https://on-chains.online" target="_blank" rel="noopener"><img class="fav" src="/v2/img/s-onchains.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">On-Chains Online</span><span class="ds">Stablecoin and token dashboard</span><span class="url">on-chains.online</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+      <li data-g="hf"><a class="site" href="https://kapitantandoorihouse.com" target="_blank" rel="noopener"><img class="fav" src="/v2/img/s-kapitan.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">Kapitan Tandoori House</span><span class="ds">Indian restaurant and catering</span><span class="url">kapitantandoorihouse.com</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+      <li data-g="hf"><div class="site off"><img class="fav" src="/v2/img/s-nuuha.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">NuuhaBeauty admin</span><span class="ds">Store admin panel</span><span class="url">Admin panel</span></div></li>
+      <li data-g="hf"><div class="site off"><span class="fav mono" aria-hidden="true">D</span><span class="nm">Dialektika</span><span class="ds">AI content intelligence</span><span class="url">Web app</span></div></li>
+      <li data-g="hf"><div class="site off"><img class="fav" src="/v2/img/s-metaledger.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">MetaLedger</span><span class="ds">Digital asset platform</span><span class="url">Web app</span></div></li>
     </ul>
   </div>
 </section>
@@ -556,7 +533,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
       <span class="see">See the certificate<svg class="ar" aria-hidden="true"><use href="#ar"/></svg></span>
     </a>
     <article class="cert">
-      <span class="clogo mono" aria-hidden="true">GT</span>
+      <span class="clogo wide"><img src="/v2/img/c-mbot.webp" alt="" width="420" height="210" loading="lazy" decoding="async"></span>
       <p class="org">Malaysia Board of Technologists</p>
       <h3>Graduate Technologist</h3>
       <p class="sub">Registered with MBOT in information and communication technology, August 2026</p>
