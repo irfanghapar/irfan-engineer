@@ -1,0 +1,253 @@
+/* Lanyard badge: the sidebar photo hangs on a strap you can drag, throw and flip.
+   Markup is built by js/lanyard.js. Without JS the normal avatar shows. */
+
+.left-sidebar.lny-on .image > * {
+  display: none !important;
+}
+.left-sidebar.lny-on .image {
+  height: var(--lny-slot-h, 360px);
+  margin-top: var(--lny-slot-mt, 0px);
+}
+
+.lny {
+  position: fixed;
+  inset: 0;
+  z-index: 21;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.lny.is-ready {
+  opacity: 1;
+}
+.lny-strap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lny-badge {
+  --w: var(--lny-w, 300px);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w);
+  transform-origin: 50% 0;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  perspective: 1200px;
+  will-change: transform;
+  outline: none;
+  font-family: "Rajdhani", sans-serif;
+}
+.lny-badge.is-grabbing {
+  cursor: grabbing;
+}
+.lny-badge img {
+  -webkit-user-drag: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+.lny-clip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: calc(var(--w) * .22);
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .45));
+}
+
+.lny-card {
+  position: relative;
+  width: 100%;
+  height: calc(var(--w) * 1.42);
+  margin-top: calc(var(--w) * .14);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.lny-badge:focus-visible .lny-card {
+  outline: 2px solid var(--primary, #F3500F);
+  outline-offset: 6px;
+  border-radius: calc(var(--w) * .07);
+}
+
+.lny-face {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--w) * .07);
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, .55), 0 4px 12px rgba(0, 0, 0, .35);
+  color: #fff;
+}
+.lny-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10), inset 0 1px 0 rgba(255, 255, 255, .18);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.lny-slot {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--w) * .04);
+  width: calc(var(--w) * .2);
+  height: calc(var(--w) * .042);
+  transform: translateX(-50%);
+  border-radius: 99px;
+  background: #070707;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .9), 0 1px 0 rgba(255, 255, 255, .14);
+  z-index: 3;
+}
+
+/* front */
+.lny-front {
+  background: linear-gradient(135deg, #101010 0%, #FF6900 100%);
+}
+.lny-top {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: calc(var(--w) * .1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+  font-size: max(11px, calc(var(--w) * .046));
+  font-weight: 500;
+  color: rgba(255, 255, 255, .72);
+}
+.lny-logo {
+  height: calc(var(--w) * .085);
+  width: auto;
+}
+.lny-photo {
+  position: absolute;
+  left: 0;
+  top: calc(var(--w) * .16);
+  width: 100%;
+  height: auto;
+  z-index: 1;
+}
+.lny-shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46%;
+  background: linear-gradient(to top, rgba(12, 12, 12, .97) 0%, rgba(12, 12, 12, .86) 34%, rgba(12, 12, 12, 0) 100%);
+  z-index: 1;
+}
+.lny-bottom {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: calc(var(--w) * .065);
+  text-align: center;
+  z-index: 2;
+}
+.lny-sig {
+  display: block;
+  width: 64%;
+  height: auto;
+  margin: 0 auto calc(var(--w) * .015);
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .55));
+}
+.lny-role {
+  font-size: max(12px, calc(var(--w) * .064));
+  white-space: nowrap;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #fff;
+}
+.lny-foot {
+  margin-top: calc(var(--w) * .025);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+  font-size: max(11px, calc(var(--w) * .05));
+  color: rgba(255, 255, 255, .6);
+}
+.lny-dot {
+  width: .5em;
+  height: .5em;
+  border-radius: 50%;
+  background: #FF6900;
+  box-shadow: 0 0 8px rgba(255, 105, 0, .8);
+}
+
+/* back */
+.lny-back {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(120% 70% at 50% 112%, rgba(255, 105, 0, .55) 0%, rgba(255, 105, 0, 0) 62%),
+    linear-gradient(160deg, #1a1a1a 0%, #0d0d0d 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 8%;
+}
+.lny-blogo {
+  width: 24%;
+  height: auto;
+  margin-bottom: calc(var(--w) * .08);
+}
+.lny-bname {
+  font-size: max(16px, calc(var(--w) * .095));
+  font-weight: 500;
+  line-height: 1.1;
+  margin-bottom: calc(var(--w) * .035);
+}
+.lny-bline {
+  font-size: max(11px, calc(var(--w) * .05));
+  line-height: 1.35;
+  color: rgba(255, 255, 255, .75);
+  word-break: break-all;
+}
+.lny-bline.is-dim {
+  color: rgba(255, 255, 255, .5);
+  word-break: normal;
+}
+.lny-barcode {
+  width: 62%;
+  height: calc(var(--w) * .11);
+  margin-top: calc(var(--w) * .09);
+  color: rgba(255, 255, 255, .85);
+}
+.lny-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--w) * .055);
+  font-size: max(11px, calc(var(--w) * .044));
+  color: rgba(255, 255, 255, .4);
+}
+
+/* moving light on both faces */
+.lny-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, .16) 49%, rgba(255, 255, 255, 0) 60%);
+  background-size: 300% 100%;
+  background-position: var(--sheen, 50%) 0;
+  mix-blend-mode: screen;
+}
