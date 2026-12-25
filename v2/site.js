@@ -558,6 +558,34 @@
     size();
   })();
 
+  /* ---------- stop 3: Freedium highlighter ---------- */
+
+  (function () {
+    var box = $('fr');
+    if (!box) return;
+    var color = 'y', lines = $$('.frs', box), dots = $$('.frdot', box);
+    function mark(el, c) {
+      if (c) { el.setAttribute('data-c', c); el.classList.add('on'); } else { el.removeAttribute('data-c'); el.classList.remove('on'); }
+      el.setAttribute('aria-pressed', c ? 'true' : 'false');
+    }
+    lines.forEach(function (el) {
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('aria-pressed', el.classList.contains('on') ? 'true' : 'false');
+      /* same colour again clears the line; another colour repaints it */
+      function flip() { mark(el, el.classList.contains('on') && el.getAttribute('data-c') === color ? '' : color); }
+      on(el, 'click', flip);
+      on(el, 'keydown', function (e) { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); flip(); } });
+    });
+    dots.forEach(function (d) {
+      on(d, 'click', function () {
+        color = d.getAttribute('data-c');
+        dots.forEach(function (o) { o.setAttribute('aria-pressed', o === d ? 'true' : 'false'); });
+      });
+    });
+    on($('frclear'), 'click', function () { lines.forEach(function (el) { mark(el, ''); }); });
+  })();
+
   /* ---------- say hi: copy the email ---------- */
 
   on($('copymail'), 'click', function () {

@@ -10,8 +10,8 @@
 @font-face{font-family:Rajdhani;font-style:normal;font-weight:600;font-display:swap;src:url(/v2/fonts/rajdhani-latin-600-normal.woff2) format("woff2")}
 /* fonts:end */
 /* Fallback sized to match, so text does not jump when the real font arrives. */
-@font-face{font-family:"Instrument Sans Fallback";src:local("Arial");size-adjust:102.56%;ascent-override:94.58%;descent-override:24.38%;line-gap-override:0%}
-@font-face{font-family:"Instrument Sans Narrow Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Arial");font-weight:600 700;size-adjust:82%;ascent-override:118.3%;descent-override:30.5%;line-gap-override:0%}
+@font-face{font-family:"Instrument Sans Fallback";src:local("Arial"),local("Liberation Sans"),local("Roboto");size-adjust:102.56%;ascent-override:94.58%;descent-override:24.38%;line-gap-override:0%}
+@font-face{font-family:"Instrument Sans Narrow Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Arial"),local("Roboto");font-weight:600 700;size-adjust:82%;ascent-override:118.3%;descent-override:30.5%;line-gap-override:0%}
 
 :root{
   /* page */
@@ -129,7 +129,8 @@ svg .fw{fill:var(--paper);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:rou
 .js:not(.nolan) .left-sidebar .avatar{visibility:hidden}
 .lanhint{margin-top:14px;font-size:13px;line-height:1.3;color:var(--mute);text-align:center}
 .copy{width:100%;max-width:640px;text-align:center;padding:20px 0 0}
-h1{font:600 clamp(44px,14vw,60px)/1 var(--disp);font-stretch:84%;letter-spacing:-.025em;margin:0 0 14px}
+/* sized so the second line, "I am Irfan Ghapar." (6.4em wide, 6.5em in the fallback face), stays on one line inside the 20px gutters */
+h1{font:600 clamp(40px,calc((100vw - 40px)/6.9),60px)/1 var(--disp);font-stretch:84%;letter-spacing:-.025em;margin:0 0 14px}
 .lead{font-size:clamp(17px,2.2vw,19px);line-height:1.5;max-width:30em;margin-inline:auto;color:var(--mute);text-wrap:pretty}
 .role{display:inline-block;white-space:nowrap;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--pop);text-decoration-thickness:2px;text-underline-offset:5px;transition:opacity .25s}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
@@ -146,7 +147,7 @@ h1{font:600 clamp(44px,14vw,60px)/1 var(--disp);font-stretch:84%;letter-spacing:
   .hero{padding-bottom:8px}
   .mid{grid-template-columns:300px minmax(0,560px);justify-content:center;justify-items:stretch;align-items:start;gap:clamp(24px,4vw,56px)}
   .copy{max-width:none;text-align:left;padding-top:calc(var(--bar-h) + clamp(36px,9vh,92px))}
-  h1{font-size:clamp(56px,5.7vw,82px);margin-bottom:18px}
+  h1{font-size:clamp(56px,5.7vw,78px);margin-bottom:18px}
   .lead{margin-inline:0}
   .cta{justify-content:flex-start;margin-top:26px}
 }
@@ -268,6 +269,35 @@ html:not(.js) .demobtn{display:none}
 .tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:2px 0 10px}
 .tags li{padding:4px 10px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:500}
 .projin .btn{align-self:flex-start;margin-top:auto}
+.projin>p.pstat{margin-top:auto;font-size:14px;line-height:1.45}
+/* the first card runs the full width from tablet up: demo on the left, words on the right */
+@media (min-width:760px){
+  .proj.wide{grid-column:1/-1;flex-direction:row}
+  /* no aspect-ratio here: stretched to the row height it would set a minimum width and push the words out of the card */
+  .proj.wide .demo{flex:0 0 54%;min-width:0;aspect-ratio:auto;display:flex;flex-direction:column;justify-content:center;padding-bottom:34px;border-bottom:0;border-right:1px solid var(--line)}
+  .proj.wide .fy{border-right-color:var(--panel-edge)}
+  .proj.wide .projin{min-width:0;justify-content:center;padding:26px 30px}
+  .proj.wide .projin .btn{margin-top:6px}
+}
+/* Freedium: a line of the app's own intro text that you can highlight */
+.fr{display:flex;flex-direction:column;justify-content:center;padding:38px 20px 60px;background:var(--paper)}
+#frcap{position:absolute;left:14px;top:13px}
+.frp{max-width:25em;font:400 clamp(16px,4.6vw,19px)/1.66 ui-serif,"New York","Iowan Old Style",Georgia,"Times New Roman",serif;color:var(--ink)}
+.frs{padding:2px 3px;margin:0 -3px;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .15s}
+.js .frs{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.frs.on{color:#16130f}
+.frs[data-c="g"],.frdot[data-c="g"]{--c:#cfccc5}
+.frs[data-c="y"],.frdot[data-c="y"]{--c:#f1d68a}
+.frs[data-c="n"],.frdot[data-c="n"]{--c:#b4dcbc}
+.frs[data-c="b"],.frdot[data-c="b"]{--c:#b3cdf0}
+.frs[data-c="p"],.frdot[data-c="p"]{--c:#f2b9cb}
+.frs.on{background:var(--c)}
+.frdots{display:flex;align-items:center;gap:10px}
+.frdot{position:relative;width:24px;height:24px;padding:0;border:1px solid rgba(22,19,15,.22);border-radius:50%;background:var(--c);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.frdot::after{content:"";position:absolute;inset:-8px -5px}
+.frdot[aria-pressed="true"]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+html:not(.js) .frdots{display:none}
+@media (hover:hover){.js .frs:not(.on):hover{background:var(--soft)}}
 .real{margin:2px 0 10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft)}
 .real img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 .real figcaption{padding:8px 12px;border-top:1px solid var(--line);background:var(--paper);font-size:13px;font-weight:500;line-height:1.3;color:var(--mute)}
@@ -280,7 +310,12 @@ html:not(.js) .demobtn{display:none}
 .screen figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:30px 16px 13px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-size:14px;line-height:1.3}
 .screen figcaption b{font-weight:600;font-size:15.5px}
 .screen figcaption span{color:rgba(255,255,255,.76)}
-@media (min-width:760px){.screens.one{grid-template-columns:minmax(0,1fr)}.screens.one .screen img{aspect-ratio:21/9;object-position:50% 23%}}
+/* one featured site: Fynecta's own share card, whole on phones, trimmed to a band on wide screens */
+.screens.one .screen{background:#070a12}
+.screens.one .screen a{display:block}
+.screens.one .screen img{display:block;aspect-ratio:1200/630}
+.screens.one .screen figcaption{position:static;padding:12px 16px 14px;background:none;border-top:1px solid rgba(255,255,255,.1)}
+@media (min-width:760px){.screens.one{grid-template-columns:minmax(0,1fr)}.screens.one .screen img{aspect-ratio:21/9;object-position:50% 100%}}
 .tabs{display:inline-flex;max-width:100%;gap:2px;padding:3px;border:1px solid var(--line);border-radius:13px;background:var(--soft)}
 .tabs button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border:0;border-radius:10px;background:none;font:500 14.5px/1 var(--sans);color:var(--mute);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .tabs button b{font:600 15.5px/1 var(--num)}
