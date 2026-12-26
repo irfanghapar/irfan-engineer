@@ -1,0 +1,68 @@
+/* irfan.engineer: publications and the small pages around them. Loads after site.css and borrows its pen, paper and type. */
+.pubpage .bar{position:sticky;top:0;background:var(--paper);background:color-mix(in srgb,var(--paper) 86%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(12px);backdrop-filter:saturate(1.6) blur(12px);box-shadow:0 1px 0 var(--line)}
+.pubnav{display:flex;align-items:center;gap:2px;margin-left:auto;font-size:15px;font-weight:500}
+.pubnav a{padding:9px 11px;border-radius:10px;color:var(--mute);text-decoration:none;white-space:nowrap}
+.pubnav a[aria-current="page"]{color:var(--ink);background:var(--soft)}
+@media (hover:hover){.pubnav a:hover{color:var(--ink);background:var(--soft)}}
+@media (max-width:519px){.pubpage .brand span{display:none}}
+.pub{max-width:var(--wrap);margin-inline:auto;padding:0 var(--gut) 48px}
+.pubhead{position:relative;padding:clamp(34px,7vw,84px) 0 clamp(20px,3vw,30px)}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 18px;padding:0;list-style:none;font-size:14.5px;color:var(--mute)}
+.crumbs li+li::before{content:"/";margin-right:8px;color:var(--line)}
+.crumbs a{color:inherit;text-decoration-color:var(--line);text-underline-offset:4px}
+.pubnote{display:block;width:max-content;margin:0 0 6px 2px;font-size:clamp(24px,3.4vw,30px);transform:rotate(-3deg);transform-origin:0 100%}
+.pubhead h1{margin:0;font:600 clamp(50px,10.5vw,104px)/.96 var(--disp);font-stretch:84%;letter-spacing:-.03em;text-wrap:balance}
+.pubhead h1::after{content:"";display:block;width:clamp(120px,18vw,190px);height:clamp(10px,1.4vw,14px);margin-top:14px;background:var(--pop);-webkit-mask:var(--squig) 0 0/100% 100% no-repeat;mask:var(--squig) 0 0/100% 100% no-repeat}
+.js .pubhead h1::after{animation:squigin .8s cubic-bezier(.3,.7,.2,1) .25s both}
+.pubhead .intro{max-width:34em;margin-top:18px;font-size:clamp(17.5px,2.1vw,20px)}
+.pubme{position:absolute;right:0;bottom:clamp(8px,2vw,22px);width:clamp(86px,15vw,140px);height:auto;overflow:visible}
+@media (max-width:519px){.pubme{bottom:auto;top:26px;width:78px}}
+.js .pubme{animation:spotarr .7s cubic-bezier(.3,1.5,.5,1) .35s both}
+/* topics: the same pill row as the website tabs, made of links */
+.pubtabs{display:flex;flex-wrap:wrap;width:max-content;max-width:100%;margin:0 0 clamp(22px,3vw,32px)}
+.pubtabs a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border-radius:10px;font:500 14.5px/1 var(--sans);color:var(--mute);text-decoration:none;white-space:nowrap}
+.pubtabs a b{font:600 15.5px/1 var(--num)}
+.pubtabs a[aria-current="page"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(22,19,15,.14)}
+/* the articles: comic-edged cards, the newest one wide */
+.pubs{list-style:none;margin:0;padding:0;display:grid;gap:26px}
+.pubcard{position:relative;display:flex;flex-direction:column;height:100%;border:1.5px solid var(--ink);border-radius:22px;background:var(--paper);box-shadow:5px 6px 0 var(--ink);overflow:hidden;transition:transform .18s,box-shadow .18s}
+.pubcover{display:block;aspect-ratio:1000/420;overflow:hidden;border-bottom:1.5px solid var(--ink);background:var(--soft)}
+.pubcover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pubin{display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:1;padding:20px 22px 24px}
+.pubmeta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:14.5px;color:var(--mute)}
+.pubcat{position:relative;z-index:1;font:700 24px/1 var(--hand);color:var(--pop);text-decoration:none}
+.pubcard h2{font:600 clamp(23px,2.7vw,30px)/1.12 var(--disp);font-stretch:88%;letter-spacing:-.015em;text-wrap:balance}
+.pubcard h2 a{color:inherit;text-decoration:none}
+.pubcard h2 a::after{content:"";position:absolute;inset:0}
+.pubex{max-width:62ch;font-size:16.5px;line-height:1.55;color:var(--mute)}
+.pubgo{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:6px;font-weight:600;font-size:15.5px}
+.pubgo .ar{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
+@media (hover:hover){
+  .pubcard:hover{transform:translate(2px,3px);box-shadow:3px 3px 0 var(--ink)}
+  .pubcard:hover .pubcover img{transform:scale(1.045)}
+  .pubcard:hover .pubgo .ar{transform:translate(2px,-2px)}
+}
+.pubcard:has(h2 a:focus-visible){outline:2px solid var(--pop);outline-offset:4px}
+.pubcard h2 a:focus-visible{outline:0}
+@media (min-width:860px){
+  .pubs{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 34px}
+  .pubs li.pubtop{grid-column:1/-1}
+  .pubs li.pubtop .pubcard{flex-direction:row}
+  .pubs li.pubtop .pubcover{flex:0 0 54%;aspect-ratio:auto;min-height:320px;border-bottom:0;border-right:1.5px solid var(--ink)}
+  .pubs li.pubtop .pubin{justify-content:center;padding:30px 34px}
+  .pubs li.pubtop h2{font-size:clamp(28px,3vw,38px)}
+}
+/* the cards step in one after another: moved, never faded, so the first picture still counts as loaded at once */
+.js .pubs li{animation:pubin .75s cubic-bezier(.2,.75,.2,1) calc(.12s + var(--i,0)*.09s) both}
+@keyframes pubin{from{transform:translateY(34px) rotate(-1.3deg)}}
+.pubend{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:clamp(34px,5vw,56px);padding-top:26px;border-top:1px solid var(--line)}
+.pubend p{font-size:17.5px;color:var(--mute)}
+.pubend .hand{font-size:26px;color:var(--pop);transform:rotate(-2deg)}
+.pubpage .footin{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+/* the page that is not there */
+.lost{display:grid;justify-items:center;gap:14px;padding:clamp(40px,9vw,110px) 0 30px;text-align:center}
+.lost svg{width:clamp(110px,20vw,160px);height:auto;overflow:visible}
+.lost h1{font:600 clamp(40px,8vw,76px)/1 var(--disp);font-stretch:84%;letter-spacing:-.03em;text-wrap:balance}
+.lost p{max-width:30em;color:var(--mute);font-size:18px}
+.lost .hand{color:var(--pop);font-size:27px;transform:rotate(-3deg)}
+.lost .cta{margin-top:8px}

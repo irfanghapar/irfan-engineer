@@ -1,18 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- This sitemap was dynamically generated on January 11, 2026 by All in One SEO v4.9.2 - the original SEO plugin for WordPress. -->
-
-<?xml-stylesheet type="text/xsl" href="/main-sitemap.xsl"?>
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-	<sitemap>
-		<loc><![CDATA[https://irfan.engineer/post-sitemap.xml]]></loc>
-		<lastmod><![CDATA[2026-01-11T00:00:00+00:00]]></lastmod>
-	</sitemap>
-	<sitemap>
-		<loc><![CDATA[https://irfan.engineer/page-sitemap.xml]]></loc>
-		<lastmod><![CDATA[2026-01-11T00:00:00+00:00]]></lastmod>
-	</sitemap>
-	<sitemap>
-		<loc><![CDATA[https://irfan.engineer/category-sitemap.xml]]></loc>
-		<lastmod><![CDATA[2026-01-11T00:00:00+00:00]]></lastmod>
-	</sitemap>
-</sitemapindex>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://irfan.engineer/</loc></url>
+  <url><loc>https://irfan.engineer/blog</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://irfan.engineer/category/fintech</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://irfan.engineer/category/aiml</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://irfan.engineer/category/developer-productivity</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://irfan.engineer/simple-design</loc></url>
+</urlset>

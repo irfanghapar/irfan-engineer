@@ -159,5 +159,32 @@
       "source": "/robots.txt",
       "destination": "/robots.txt"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/home-version-two-v6",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/announcing-if-attachment",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/category/blog",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/category/blog-standard",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/category/finance",
+      "destination": "/category/aiml",
+      "permanent": true
+    }
   ]
 }
