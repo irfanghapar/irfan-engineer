@@ -65,8 +65,9 @@
   if (!reduce && $('role')) {
     setInterval(function () {
       var r = $('role');
-      r.style.opacity = 0;
-      setTimeout(function () { roleI = (roleI + 1) % roles.length; $('roletxt').textContent = roles[roleI]; r.style.opacity = 1; }, 260);
+      /* the word is wiped away and written back in, rather than faded (a half-faded word reads as low contrast) */
+      r.classList.add('swap');
+      setTimeout(function () { roleI = (roleI + 1) % roles.length; $('roletxt').textContent = roles[roleI]; r.classList.remove('swap'); }, 250);
     }, 2300);
   }
 
@@ -324,7 +325,13 @@
   }
 
   function arrive(i) {
-    var s = stops[i], fresh = collect(s.n);
+    var s = stops[i], fresh = collect(s.n), sp;
+    if (fresh && !reduce) {
+      sp = s.el.querySelector('.spot');
+      if (sp) { sp.classList.remove('arr'); void sp.getBoundingClientRect(); sp.classList.add('arr'); }
+      /* a short buzz on phones that support it, once the visitor has touched the page (browsers block it before that) */
+      if (navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) { try { navigator.vibrate(10); } catch (e) {} }
+    }
     if (fresh) say('Stamp ' + count() + '! ' + s.line, 2700);
     else if (!said[i]) say(s.line, 2100);
     said[i] = 1;
@@ -429,13 +436,34 @@
   /* ---------- stop 4: website tabs ---------- */
 
   var tabs = $$('.tabs [role="tab"]'), siteItems = $$('.sites li');
+  /* phones: "All" starts at eight rows, with a button to unfold the rest */
+  var siteList = D.querySelector('.sites'), siteMore = D.querySelector('.sitesmore'), narrow = mq('(max-width: 719px)'), unfolded = false, siteF = 'all', FOLD = 8;
+  function syncFold() {
+    var f = !unfolded && narrow.matches && siteF === 'all' && siteItems.length > FOLD;
+    if (siteList) siteList.classList.toggle('fold', f);
+    if (siteMore) siteMore.hidden = !f;
+  }
+  on($('sitesmore'), 'click', function () {
+    var rest = siteItems.slice(FOLD);
+    unfolded = true;
+    if (!reduce) rest.forEach(function (li, i) { li.classList.add('rv', 'rv-row'); li.style.setProperty('--rd', Math.min(i, 12) * 40 + 'ms'); });
+    syncFold();
+    if (rest[0]) { var a = rest[0].querySelector('a'); if (a) a.focus({ preventScroll: true }); }
+    if (reduce) return;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { rest.forEach(function (li) { li.classList.add('rv-in'); }); }); });
+    setTimeout(function () { rest.forEach(function (li) { li.classList.remove('rv', 'rv-row', 'rv-in'); li.style.removeProperty('--rd'); }); }, 1700);
+  });
+  if (narrow.addEventListener) narrow.addEventListener('change', syncFold); else if (narrow.addListener) narrow.addListener(syncFold);
   function pick(tab, focus) {
     var f = tab.getAttribute('data-f');
+    siteF = f;
     tabs.forEach(function (t) { var sel = t === tab; t.setAttribute('aria-selected', sel ? 'true' : 'false'); t.tabIndex = sel ? 0 : -1; });
     siteItems.forEach(function (li) { li.hidden = !(f === 'all' || li.getAttribute('data-g') === f); });
     $('sitepanel').setAttribute('aria-labelledby', tab.id);
+    syncFold();
     if (focus) tab.focus();
   }
+  syncFold();
   tabs.forEach(function (t, i) {
     on(t, 'click', function () { pick(t); });
     on(t, 'keydown', function (e) {
@@ -696,6 +724,56 @@
   }
   on($('again'), 'click', fireworks);
   if (count() === TOTAL) fullPending = true;
+
+  /* ---------- arrivals: rows, cards and logos come in as you reach them ---------- */
+  /* Armed by the first scroll, touch or key, and only for things still below the screen at that moment.
+     A page that is just loaded, printed or read by a crawler is never hidden. */
+  (function () {
+    if (reduce || !W.IntersectionObserver) return;
+    var kinds = [['.stop .sh', 'head'], ['.trip li', 'row'], ['.sites li', 'row'], ['.medals li', 'row'], ['.posts li', 'row'], ['.tools li', 'pop'],
+      ['.stats li', 'up'], ['.proj', 'card'], ['.cert', 'card'], ['.railwrap', 'up'], ['.about .me', 'card'], ['.ask', 'card'], ['.finish .panel', 'card']];
+    var armed = false, io, ALL = ['rv', 'rv-in', 'rv-head', 'rv-row', 'rv-pop', 'rv-up', 'rv-card'];
+    /* numbers count up to their value: "RM33k+", "25", "3.95" */
+    function countUp(box) {
+      var b = box.querySelector('.score b') || (box.matches('.stats li') ? box.querySelector('b') : null), m, end, dec, t0 = 0, full;
+      if (!b) return;
+      full = b.textContent; m = /^(\D*)(\d+(?:\.\d+)?)(.*)$/.exec(full);
+      if (!m) return;
+      end = parseFloat(m[2]); dec = (m[2].split('.')[1] || '').length;
+      (function step(t) {
+        if (!t0) t0 = t;
+        var k = Math.min(1, (t - t0) / 950);
+        b.textContent = k < 1 ? m[1] + (end * (1 - Math.pow(1 - k, 3))).toFixed(dec) + m[3] : full;
+        if (k < 1) requestAnimationFrame(step);
+      })(performance.now());
+    }
+    function show(el, i) {
+      var d = Math.min(i, 6) * 55;
+      el.style.setProperty('--rd', d + 'ms');
+      el.classList.add('rv-in');
+      setTimeout(function () { countUp(el); }, d + 120);
+      setTimeout(function () { ALL.forEach(function (c) { el.classList.remove(c); }); el.style.removeProperty('--rd'); }, d + 1400);
+    }
+    function arm() {
+      if (armed) return;
+      armed = true;
+      var vh = W.innerHeight;
+      io = new IntersectionObserver(function (es) {
+        var seen = es.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+        seen.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+        seen.forEach(function (el, i) { io.unobserve(el); show(el, i); });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+      kinds.forEach(function (k) {
+        $$(k[0]).forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.top < vh * 0.97 || (!r.width && !r.height) || el.classList.contains('rv')) return;
+          el.classList.add('rv', 'rv-' + k[1]);
+          io.observe(el);
+        });
+      });
+    }
+    ['scroll', 'touchstart', 'wheel', 'keydown'].forEach(function (e) { on(W, e, arm, { passive: true, once: true }); });
+  })();
 
   /* ---------- housekeeping ---------- */
 

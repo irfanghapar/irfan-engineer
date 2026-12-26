@@ -136,7 +136,8 @@ svg .fw{fill:var(--paper);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:rou
 /* sized so the second line, "I am Irfan Ghapar." (6.4em wide, 6.5em in the fallback face), stays on one line inside the 20px gutters */
 h1{font:600 clamp(40px,calc((100vw - 40px)/6.9),60px)/1 var(--disp);font-stretch:84%;letter-spacing:-.025em;margin:0 0 14px}
 .lead{font-size:clamp(17px,2.2vw,19px);line-height:1.5;max-width:30em;margin-inline:auto;color:var(--mute);text-wrap:pretty}
-.role{display:inline-block;white-space:nowrap;font-weight:600;color:var(--ink);text-decoration:underline wavy;text-decoration-color:var(--pop);text-decoration-thickness:1.5px;text-underline-offset:6px;transition:opacity .25s}
+.role{display:inline-block;white-space:nowrap;font-weight:600;color:var(--ink);text-decoration:underline wavy;text-decoration-color:var(--pop);text-decoration-thickness:1.5px;text-underline-offset:6px;clip-path:inset(-10% -3% -50% -3%);transition:clip-path .22s cubic-bezier(.5,0,.5,1)}
+.role.swap{clip-path:inset(-10% 100% -50% -3%)}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
 
 /* where the walk starts */
@@ -616,44 +617,48 @@ button.tag:active{transform:scale(.94)}
 .veilink .veilcurve{fill:var(--ink)}
 .veilpaper .veilcurve{fill:var(--paper)}
 .veilme{display:block;width:clamp(70px,19vw,100px);height:auto;margin-bottom:6px;overflow:visible}
-/* a window the greetings roll through */
+/* one greeting at a time: each cuts in with a small rise and holds for its turn */
 .veilword{display:grid;justify-items:center;align-items:center;height:1.45em;overflow:hidden;font:600 1em/1.45 var(--disp);font-stretch:84%;letter-spacing:-.02em;color:var(--ink)}
-.veilword span{grid-area:1/1;white-space:nowrap;opacity:0;animation:veilin .16s cubic-bezier(.2,.8,.2,1) both,veilout .16s cubic-bezier(.5,0,.9,.4) forwards}
+.veilword span{grid-area:1/1;white-space:nowrap;opacity:0;animation:veilword .3s linear}
 .veilsquig{display:block;width:1.9em;height:.16em;margin-top:-.2em;background:var(--pop);-webkit-mask:var(--squig) 0 0/100% 100% no-repeat;mask:var(--squig) 0 0/100% 100% no-repeat;animation:squigin .5s cubic-bezier(.3,.7,.2,1) .12s both}
 .hello-hey .veilsquig{animation:squigout .3s ease-in forwards}
 .hello-hey .veilme{animation:hop .5s ease-in-out}
 /* the handwritten greeting: written in the middle, then flown to the headline by the script */
-.veilfly{position:fixed;left:0;top:0;z-index:2;margin:0;font:700 40px/1 var(--hand);letter-spacing:0;white-space:nowrap;color:var(--pop);will-change:transform;transition:opacity .2s}
+.veilfly{position:fixed;left:0;top:0;z-index:2;margin:0;font:700 40px/1 var(--hand);letter-spacing:0;white-space:nowrap;color:var(--pop);will-change:transform}
 .veilfly span{display:block;padding:0 .08em;transform-origin:50% 50%;will-change:transform;animation:write .62s cubic-bezier(.4,.5,.3,1) both}
 /* the lift: paper first, an ink sheet a beat behind it (the handwritten greeting stays readable over both) */
 .hello-out .veilpaper{animation:veilup 1.05s cubic-bezier(.76,0,.24,1) forwards}
 .hello-out .veilink{animation:veilup 1.05s cubic-bezier(.76,0,.24,1) .09s forwards}
 .hello-out .veilpaper .veilcurve{animation:veilcurve 1.05s linear forwards}
 .hello-out .veilink .veilcurve{animation:veilcurve 1.05s linear .09s forwards}
-/* and the first screen arrives in turn as the sheets clear it */
-.hello-out .bar{animation:helbar .7s cubic-bezier(.2,.8,.2,1) .46s both}
+/* and the first screen arrives in turn as the sheets clear it: slides, wipes and pops, no fades */
+.hello-out .bar{animation:helbar .7s cubic-bezier(.2,.8,.2,1) .5s both}
 .hello-out h1 .iam{animation:helrise .8s cubic-bezier(.2,.8,.2,1) .52s both}
-.hello-out .copy .lead{animation:helup .7s cubic-bezier(.2,.8,.2,1) .64s both}
-.hello-out .cta .btn{animation:helpop .55s cubic-bezier(.3,1.4,.5,1) .76s both}
+.hello-out .copy .lead{animation:helwipe .7s cubic-bezier(.2,.8,.2,1) .64s both}
+.hello-out .cta .btn,.hello-out .start{animation:helpop .5s cubic-bezier(.3,1.5,.5,1) .76s both}
 .hello-out .cta .btn+.btn{animation-delay:.84s}
-.hello-out .start{animation:helpop .55s cubic-bezier(.3,1.4,.5,1) .96s both}
-.hello-out .lanhint,.hello-out .walker,.hello-out .roadlayer{animation:helfade .5s ease .9s both}
+.hello-out .start{animation-delay:.96s}
+.hello-out .lanhint{animation:write .5s ease 1s both}
+.hello-out .walker,.hello-out .roadlayer{animation:helshow .01s linear .9s both}
+.hello-out .wbody{animation:hop .45s ease-in-out .92s both}
 /* skipped: the same, quickly */
 .hello-fast .veil *{animation-duration:.5s!important;animation-delay:0s!important}
 .hello-fast .veil .veilink,.hello-fast .veil .veilink *{animation-delay:.07s!important}
-.hello-fast .bar,.hello-fast h1 .iam,.hello-fast .copy .lead,.hello-fast .cta .btn,.hello-fast .start,.hello-fast .lanhint,.hello-fast .walker,.hello-fast .roadlayer{animation-duration:.35s!important;animation-delay:.12s!important}
+.hello-fast .veilword{visibility:hidden}
+.hello-fast .bar,.hello-fast h1 .iam,.hello-fast .copy .lead,.hello-fast .cta .btn,.hello-fast .start,.hello-fast .lanhint,.hello-fast .walker,.hello-fast .roadlayer,.hello-fast .wbody{animation-duration:.35s!important;animation-delay:.12s!important}
 @keyframes veilgone{to{visibility:hidden}}
-@keyframes veilin{from{opacity:0;transform:translateY(.62em)}to{opacity:1;transform:none}}
-@keyframes veilout{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-.62em)}}
+/* opacity jumps straight from 0 to 1 here (both keyframes are 1), so a greeting is never half-faded; and because the
+   spans start at opacity 0, browsers do not count these big words as the page's main content when they time its loading */
+@keyframes veilword{0%{opacity:1;transform:translateY(.2em);animation-timing-function:cubic-bezier(.2,.8,.2,1)}36%{transform:none}100%{opacity:1;transform:none}}
 @keyframes squigin{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes squigout{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
 @keyframes veilup{to{transform:translateY(-101%)}}
 @keyframes veilcurve{0%{transform:scaleY(0);animation-timing-function:cubic-bezier(.5,0,.5,1)}46%{transform:scaleY(1);animation-timing-function:cubic-bezier(.5,0,.5,1)}100%{transform:scaleY(0)}}
-@keyframes helbar{from{opacity:0;transform:translateY(-14px)}}
+@keyframes helbar{from{transform:translateY(-105%)}}
 @keyframes helrise{from{transform:translateY(.7em);clip-path:inset(0 -5% 100% -5%)}to{transform:none;clip-path:inset(-12% -5% -28% -5%)}}
-@keyframes helup{from{opacity:0;transform:translateY(18px)}}
-@keyframes helpop{from{opacity:0;transform:translateY(12px) scale(.94)}}
-@keyframes helfade{from{opacity:0}}
+@keyframes helwipe{from{transform:translateY(16px);clip-path:inset(0 -5% 100% -5%)}to{transform:none;clip-path:inset(-5% -5% -20% -5%)}}
+@keyframes helpop{from{visibility:hidden;transform:translateY(12px) scale(.6)}}
+@keyframes helshow{from{visibility:hidden}}
 
 /* ============================================================
    The pen. A hand-drawn layer over the clean base: handwritten
@@ -728,3 +733,31 @@ h1 .iam{display:block}
 
 /* the two things you can play with get a comic-book edge */
 .proj{border:1.5px solid var(--ink);box-shadow:5px 6px 0 var(--ink)}
+
+/* ============================================================
+   Arrivals. Rows, cards and logos come in as you reach them.
+   site.js adds these classes after the first scroll or touch,
+   only to things still below the screen, and removes them again.
+   ============================================================ */
+.rv{opacity:0;transition:opacity .45s linear var(--rd,0s),transform .65s cubic-bezier(.2,.75,.2,1) var(--rd,0s)}
+.rv-head{transform:translateY(18px)}
+.rv-row{transform:translateX(-22px)}
+.rv-up{transform:translateY(22px)}
+.rv-card{transform:translateY(30px) rotate(-1.5deg)}
+.rv-pop{transform:scale(.5);transition:opacity .25s linear var(--rd,0s),transform .5s cubic-bezier(.3,1.6,.5,1) var(--rd,0s)}
+.rv.rv-in{opacity:1;transform:none}
+/* logos land like a stamp, a beat after their row */
+.rv .colo,.rv .fav,.rv .clogo{opacity:0;transform:scale(1.4) rotate(-10deg);transition:opacity .15s linear calc(var(--rd,0s) + .2s),transform .45s cubic-bezier(.3,1.7,.5,1) calc(var(--rd,0s) + .2s)}
+.rv-in .colo,.rv-in .fav,.rv-in .clogo{opacity:1;transform:none}
+/* the section's little Irfan pops up when its stamp lands */
+.spot.arr{animation:spotarr .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes spotarr{0%{transform:translateY(10px) scale(.7);opacity:0}55%{transform:translateY(-6px) scale(1.05);opacity:1}100%{transform:none}}
+.stats b,.score b{font-variant-numeric:tabular-nums}
+
+/* phones: the websites list starts folded, and things answer a touch */
+.sites.fold li:nth-child(n+9){display:none}
+.sitesmore{margin-top:18px}
+@media (hover:none){
+  .site,.posts a,.cert.link{-webkit-tap-highlight-color:transparent;transition:background .15s,transform .15s}
+  a.site:active,.posts a:active,.cert.link:active{background:var(--soft);transform:scale(.985)}
+}

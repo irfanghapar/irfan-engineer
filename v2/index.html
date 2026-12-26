@@ -48,7 +48,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 </style>
 <link rel="stylesheet" href="/wp-content/themes/irfanghapar/css/lanyard.css?v=20261221">
 <!-- CSS and JS are cached for a year by vercel.json: bump ?v= whenever one of them changes. -->
-<link rel="stylesheet" href="/v2/site.css?v=20261226d">
+<link rel="stylesheet" href="/v2/site.css?v=20261226e">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -82,7 +82,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
     "@id": "https://irfan.engineer/#person"
    },
    "dateCreated": "2025-07-05T14:16:13+00:00",
-   "dateModified": "2026-12-26T22:09:32+08:00",
+   "dateModified": "2026-12-26T22:29:49+08:00",
    "primaryImageOfPage": {
     "@type": "ImageObject",
     "url": "https://irfan.engineer/v2/img/irfan-ghapar-software-engineer.jpg",
@@ -240,8 +240,8 @@ if(!v||!w)return;
 if(!c.contains('hello')){v.parentNode.removeChild(v);return}
 var words=[['Hello','en'],['Hai','ms'],['你好','zh'],['வணக்கம்','ta'],['Salam','ms'],['こんにちは','ja'],['Bonjour','fr']],
 t=0,i,s,n,timers=[],out=false,done=false,fly=null,fw=0,fh=0,x0=0,y0=0,s0=1,evs=['pointerdown','keydown','wheel','touchstart'];
-/* each greeting rolls in from below and out over the top; the delays are: in, out */
-for(i=0;i<words.length;i++){n=i?290:560;s=d.createElement('span');s.lang=words[i][1];s.textContent=words[i][0];s.style.animationDelay=t+'ms,'+(t+n)+'ms';w.appendChild(s);t+=n}
+/* each greeting shows for its own turn */
+for(i=0;i<words.length;i++){n=i?300:560;s=d.createElement('span');s.lang=words[i][1];s.textContent=words[i][0];s.style.animationDelay=t+'ms';s.style.animationDuration=n+'ms';w.appendChild(s);t+=n}
 function greet(){/* the last greeting is his own: written by hand where the others were */
 var h=d.querySelector('h1 .hey'),b;if(out||!h)return;
 fly=d.createElement('p');fly.className='veilfly';s=d.createElement('span');s.textContent=h.textContent;fly.appendChild(s);
@@ -257,9 +257,9 @@ var h=d.querySelector('h1 .hey'),g=fly&&fly.firstChild,q,o;
 if(!fast&&g&&h&&g.animate){q=h.getBoundingClientRect();o={duration:920,delay:60,fill:'both',easing:'cubic-bezier(.65,0,.25,1)'};
 fly.animate([{transform:'translateX('+x0+'px)'},{transform:'translateX('+(q.left+q.width/2-fw/2)+'px)'}],o);
 o.easing='cubic-bezier(.5,0,.15,1)';
-g.animate([{transform:'translateY('+y0+'px) rotate(-4deg) scale('+s0+')'},{transform:'translateY('+(q.top+q.height/2-fh/2)+'px) rotate(-4deg) scale(1)'}],o).onfinish=function(){c.add('heyset');fly.style.opacity=0};
+g.animate([{transform:'translateY('+y0+'px) rotate(-4deg) scale('+s0+')'},{transform:'translateY('+(q.top+q.height/2-fh/2)+'px) rotate(-4deg) scale(1)'}],o).onfinish=function(){c.add('heyset');fly.style.visibility='hidden'};
 setTimeout(finish,1800)}
-else{if(fly)fly.style.opacity=0;setTimeout(finish,fast?640:1350)}}
+else{if(fly)fly.style.visibility='hidden';setTimeout(finish,fast?640:1350)}}
 function finish(){if(done)return;done=true;c.remove('hello','hello-hey','hello-out','hello-fast');if(v.parentNode)v.parentNode.removeChild(v);evs.forEach(function(e){removeEventListener(e,skip,true)})}
 function skip(){open(true)}
 timers.push(setTimeout(greet,t),setTimeout(function(){open(false)},t+900));
@@ -367,7 +367,7 @@ setTimeout(finish,t+5400)})();
 <div class="journey" id="journey">
 
 <!-- ============ STOP 2: where i've been ============ -->
-<section class="stop first" id="roles" data-stop="2" data-name="Where I’ve been" data-say="7 roles so far">
+<section class="stop first" id="roles" data-stop="2" data-name="Where I’ve been" data-say="8 roles so far">
   <span class="stopmark" aria-hidden="true"><b>2</b><svg><use href="#ck"/></svg></span>
   <header class="sh">
     <h2>Where I’ve been</h2>
@@ -514,6 +514,8 @@ setTimeout(finish,t+5400)})();
       <li data-g="hf"><div class="site off"><span class="fav mono" aria-hidden="true">K</span><span class="nm">Kato</span><span class="ds">Analytics dashboard</span><span class="url">Admin panel</span></div></li>
       <li data-g="hf"><div class="site off"><span class="fav mono" aria-hidden="true">K</span><span class="nm">Kondo</span><span class="ds">Condo visitor and parcel management</span><span class="url">Web app</span></div></li>
     </ul>
+    <!-- On phones the list starts at eight rows; site.js shows this button and unfolds the rest. -->
+    <p class="sitesmore" hidden><button type="button" class="btn" id="sitesmore">Show all 25</button></p>
   </div>
 </section>
 
@@ -1028,6 +1030,6 @@ setTimeout(finish,t+5400)})();
 </dialog>
 
 <script src="/wp-content/themes/irfanghapar/js/lanyard.js?v=20261221" defer></script>
-<script src="/v2/site.js?v=20261226a" defer></script>
+<script src="/v2/site.js?v=20261226b" defer></script>
 </body>
 </html>
