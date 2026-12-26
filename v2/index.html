@@ -38,6 +38,8 @@
 try{t=JSON.parse(localStorage.getItem('ie.theme'));p=JSON.parse(localStorage.getItem('ie.pen'))}catch(e){}
 if(t!=='dark'&&t!=='light')t=r.getAttribute('data-theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 r.setAttribute('data-theme',t);if(p)r.setAttribute('data-pen',p);r.className+=' js';
+/* A hello in a few languages, once per visit. Not for reduced motion, and not when the link points at a section. */
+try{if(!sessionStorage.getItem('ie.hello')&&!location.hash&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){sessionStorage.setItem('ie.hello','1');r.className+=' hello'}}catch(e){}
 var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#141311':'#ffffff')})();
 </script>
 <style>
@@ -45,7 +47,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 </style>
 <link rel="stylesheet" href="/wp-content/themes/irfanghapar/css/lanyard.css?v=20261221">
 <!-- CSS and JS are cached for a year by vercel.json: bump ?v= whenever one of them changes. -->
-<link rel="stylesheet" href="/v2/site.css?v=20261226b">
+<link rel="stylesheet" href="/v2/site.css?v=20261226c">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -79,7 +81,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
     "@id": "https://irfan.engineer/#person"
    },
    "dateCreated": "2025-07-05T14:16:13+00:00",
-   "dateModified": "2026-12-26T10:06:28+08:00",
+   "dateModified": "2026-12-26T21:35:10+08:00",
    "primaryImageOfPage": {
     "@type": "ImageObject",
     "url": "https://irfan.engineer/v2/img/irfan-ghapar-software-engineer.jpg",
@@ -118,6 +120,11 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
     "@type": "CollegeOrUniversity",
     "name": "Universiti Putra Malaysia",
     "alternateName": "UPM"
+   },
+   "memberOf": {
+    "@type": "Organization",
+    "name": "Asian Institute of Chartered Bankers",
+    "alternateName": "AICB"
    },
    "address": {
     "@type": "PostalAddress",
@@ -208,6 +215,31 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<!-- Hello, in a few languages, before the page opens. It only shows when the script in the head adds "hello" to <html>;
+     the words are added by the script below, so nothing here is read out or indexed. Any tap, key or scroll skips it. -->
+<div class="veil" id="veil" aria-hidden="true">
+  <svg class="veilme" viewBox="0 -34 120 170"><use href="#base"/>
+    <circle class="ff" cx="52" cy="46" r="2.400"/><circle class="ff" cx="68" cy="46" r="2.400"/>
+    <path class="f" d="M52 54c4 5 12 5 16 0"/>
+    <path class="s" d="M32 88c-6 4-8 10-7 16"/>
+    <g class="wave"><path class="s" d="M88 84c8-5 12-13 13-24"/><path class="p" d="M108 50l5-5M111 60h7M104 44l1-7"/></g>
+  </svg>
+  <p class="veilword" id="veilword"></p>
+</div>
+<script>
+(function(){var r=document.documentElement,v=document.getElementById('veil'),w=document.getElementById('veilword');
+if(!v||!w)return;
+if(!/(^| )hello( |$)/.test(r.className)){v.parentNode.removeChild(v);return}
+var words=[['Hello','en'],['Hai','ms'],['你好','zh'],['வணக்கம்','ta'],['Salam','ms'],['こんにちは','ja'],['Bonjour','fr'],['Hola','es']],t=0,i,s,d,done=false,skipped=false,evs=['pointerdown','keydown','wheel','touchstart'];
+for(i=0;i<words.length;i++){d=i===0?460:i===words.length-1?400:150;s=document.createElement('span');s.lang=words[i][1];s.textContent=words[i][0];s.style.animationDelay=t+'ms';s.style.animationDuration=d+'ms';if(i===words.length-1)s.className='last';w.appendChild(s);t+=d}
+v.style.animationDelay=t+'ms';
+function end(){if(done)return;done=true;r.className=r.className.replace(/(^| )hello( |$)/,' ');if(v.parentNode)v.parentNode.removeChild(v);evs.forEach(function(e){removeEventListener(e,skip,true)})}
+function skip(){if(done||skipped)return;skipped=true;v.style.animation='veilskip .36s cubic-bezier(.6,0,.3,1) forwards';setTimeout(end,440)}
+v.addEventListener('animationend',function(e){if(e.target===v)end()});
+evs.forEach(function(e){addEventListener(e,skip,{capture:true,passive:true})});
+setTimeout(end,t+1600)})();
+</script>
+
 <!-- Shared drawings: little Irfan's body and the small icons. Styles are inline because page CSS does not reach inside <use>. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <g id="torso">
@@ -275,8 +307,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
     </aside>
 
     <div class="copy">
-      <p class="hand hi-note" aria-hidden="true">hello, hello!</p>
-      <h1>Hey Everyone,<br>I am Irfan Ghapar.</h1>
+      <h1><span class="hey">Hey everyone,</span> <span class="iam">I am Irfan Ghapar.</span></h1>
       <p class="lead">Bridging the gap between Complex Systems and Human Experience. I do
         <span class="vh">Full Stack, Fintech, React and Next.js, and DevOps.</span>
         <span class="role" id="role" aria-hidden="true"><span id="roletxt">Full Stack</span></span>
@@ -313,7 +344,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
   <span class="stopmark" aria-hidden="true"><b>2</b><svg><use href="#ck"/></svg></span>
   <header class="sh">
     <h2>Where I’ve been</h2>
-    <p class="intro">Seven roles so far, from intern to assistant manager.</p>
+    <p class="intro">Eight roles so far, from intern to assistant manager.</p>
     <svg class="spot" viewBox="0 -34 120 170" aria-hidden="true"><use href="#base"/><g class="pose">
       <circle class="ff" cx="52" cy="46" r="2.400"/><circle class="ff" cx="68" cy="46" r="2.400"/>
       <path class="f" d="M52 54c4 5 12 5 16 0"/>
@@ -328,6 +359,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
     <li><img class="colo" src="/v2/img/co-beu.webp" alt="Be U by Bank Islam" width="80" height="44" loading="lazy" decoding="async"><h3>Product Engineer Intern</h3><p class="meta"><b>Be U</b><span>Jul 2024 – Sep 2024</span></p></li>
     <li><img class="colo" src="/v2/img/co-hilti.webp" alt="Hilti" width="80" height="44" loading="lazy" decoding="async"><h3>Part Time System Tester</h3><p class="meta"><b>Hilti</b><span>Mar 2024 – Sep 2024</span></p></li>
     <li><img class="colo" src="/v2/img/co-upm.webp" alt="Universiti Putra Malaysia" width="80" height="44" loading="lazy" decoding="async"><h3>Part Time Teaching Assistant</h3><p class="meta"><b>UPM</b><span>Mar 2024 – Jul 2024</span></p></li>
+    <li><img class="colo" src="/v2/img/co-zanko.webp" alt="Zanko" width="80" height="44" loading="lazy" decoding="async"><h3>Front End Developer</h3><p class="meta"><b>Zanko (apprenticeship)</b><span>Mar 2024 – Jul 2024</span></p></li>
     <li><img class="colo" src="/v2/img/co-gamuda.webp" alt="Gamuda" width="80" height="44" loading="lazy" decoding="async"><h3>Full Stack Developer Intern</h3><p class="meta"><b>Gamuda</b><span>Jul 2023 – Sep 2023</span></p></li>
   </ol>
 </section>
@@ -405,11 +437,11 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 </section>
 
 <!-- ============ STOP 4: every website i've made ============ -->
-<section class="stop" id="websites" data-stop="4" data-name="Every website" data-say="18 and counting">
+<section class="stop" id="websites" data-stop="4" data-name="Every website" data-say="25 and counting">
   <span class="stopmark" aria-hidden="true"><b>4</b><svg><use href="#ck"/></svg></span>
   <header class="sh">
     <h2>Every website I’ve made</h2>
-    <p class="intro">Eighteen so far, for clients and for Heifereum. The ones with an arrow are live.</p>
+    <p class="intro">Twenty-five so far, for clients and for Heifereum. The ones with an arrow are live.</p>
     <svg class="spot" viewBox="0 -34 120 170" aria-hidden="true"><use href="#base"/><g class="pose">
       <circle class="ff" cx="53" cy="46" r="2.400"/><circle class="ff" cx="69" cy="46" r="2.400"/>
       <path class="f" d="M52 54c4 5 12 5 16 0"/>
@@ -421,9 +453,9 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
   </header>
 
   <div class="tabs" role="tablist" aria-label="Filter the websites">
-    <button type="button" role="tab" id="tab-all" data-f="all" aria-selected="true" aria-controls="sitepanel">All <b>18</b></button>
+    <button type="button" role="tab" id="tab-all" data-f="all" aria-selected="true" aria-controls="sitepanel">All <b>25</b></button>
     <button type="button" role="tab" id="tab-client" data-f="client" aria-selected="false" aria-controls="sitepanel" tabindex="-1">Client work <b>9</b></button>
-    <button type="button" role="tab" id="tab-hf" data-f="hf" aria-selected="false" aria-controls="sitepanel" tabindex="-1">Heifereum <b>9</b></button>
+    <button type="button" role="tab" id="tab-hf" data-f="hf" aria-selected="false" aria-controls="sitepanel" tabindex="-1">Heifereum <b>16</b></button>
   </div>
 
   <div id="sitepanel" role="tabpanel" aria-labelledby="tab-all">
@@ -438,7 +470,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
       <li data-g="client"><div class="site off"><img class="fav" src="/v2/img/s-vact.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">V ACT client portal</span><span class="ds">Document collection and reminders</span><span class="url">Client portal</span></div></li>
       <li data-g="client"><div class="site off"><img class="fav" src="/v2/img/s-mugis.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">MUGIS Registry</span><span class="ds">Upper GI cancer registry</span><span class="url">Web app</span></div></li>
 
-      <li data-g="hf" class="brk"><a class="site" href="https://fynecta.io" target="_blank" rel="noopener"><img class="fav" src="/v2/img/s-fynecta.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">Fynecta</span><span class="ds">Trading terminal for global markets</span><span class="url">fynecta.io</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+      <li data-g="hf"><a class="site" href="https://fynecta.io" target="_blank" rel="noopener"><img class="fav" src="/v2/img/s-fynecta.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">Fynecta</span><span class="ds">Trading terminal for global markets</span><span class="url">fynecta.io</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
       <li data-g="hf"><a class="site" href="https://moometrics.io" target="_blank" rel="noopener"><img class="fav" src="/v2/img/s-moometrics.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">MooMetrics</span><span class="ds">Market data and crypto analytics</span><span class="url">moometrics.io</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
       <li data-g="hf"><a class="site" href="https://polarythm.com" target="_blank" rel="noopener"><img class="fav" src="/v2/img/s-polarythm.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">Polarythm</span><span class="ds">AI-powered business intelligence</span><span class="url">polarythm.com</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
       <li data-g="hf"><a class="site" href="https://heifereum.com" target="_blank" rel="noopener"><img class="fav" src="/v2/img/s-heifereum.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">Heifereum</span><span class="ds">Crypto research and tokenization</span><span class="url">heifereum.com</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
@@ -447,6 +479,13 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
       <li data-g="hf"><div class="site off"><img class="fav" src="/v2/img/s-nuuha.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">NuuhaBeauty admin</span><span class="ds">Store admin panel</span><span class="url">Admin panel</span></div></li>
       <li data-g="hf"><div class="site off"><span class="fav mono" aria-hidden="true">D</span><span class="nm">Dialektika</span><span class="ds">AI content intelligence</span><span class="url">Web app</span></div></li>
       <li data-g="hf"><div class="site off"><img class="fav" src="/v2/img/s-metaledger.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">MetaLedger</span><span class="ds">Digital asset platform</span><span class="url">Web app</span></div></li>
+      <li data-g="hf"><div class="site off"><img class="fav" src="/v2/img/s-metaledger.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">MetaLedger admin</span><span class="ds">Admin dashboard</span><span class="url">Admin panel</span></div></li>
+      <li data-g="hf"><div class="site off"><img class="fav" src="/v2/img/s-nuuha.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">Nuuha Affiliate</span><span class="ds">Affiliate dashboard for NuuhaBeauty</span><span class="url">Web app</span></div></li>
+      <li data-g="hf"><div class="site off"><span class="fav mono" aria-hidden="true">A</span><span class="nm">Awal Invest</span><span class="ds">Shariah-compliant investing platform</span><span class="url">Web app</span></div></li>
+      <li data-g="hf"><div class="site off"><img class="fav" src="/v2/img/s-kpx.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">KPX</span><span class="ds">Derivatives trading platform</span><span class="url">Website</span></div></li>
+      <li data-g="hf"><div class="site off"><img class="fav" src="/v2/img/s-reenagold.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span class="nm">Reena Gold</span><span class="ds">Allocated physical gold, funded with USDT</span><span class="url">Web app</span></div></li>
+      <li data-g="hf"><div class="site off"><span class="fav mono" aria-hidden="true">K</span><span class="nm">Kato</span><span class="ds">Analytics dashboard</span><span class="url">Admin panel</span></div></li>
+      <li data-g="hf"><div class="site off"><span class="fav mono" aria-hidden="true">K</span><span class="nm">Kondo</span><span class="ds">Condo visitor and parcel management</span><span class="url">Web app</span></div></li>
     </ul>
   </div>
 </section>
@@ -475,7 +514,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
   <ul class="stats">
     <li><b>RM33k+</b><span>hackathon prize money</span></li>
     <li><b>9</b><span>awards</span></li>
-    <li><b>18</b><span>websites made</span></li>
+    <li><b>25</b><span>websites made</span></li>
   </ul>
 </section>
 
@@ -537,6 +576,12 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
       <p class="org">Malaysia Board of Technologists</p>
       <h3>Graduate Technologist</h3>
       <p class="sub">Registered with MBOT in information and communication technology, August 2026</p>
+    </article>
+    <article class="cert">
+      <span class="clogo full"><img src="/v2/img/c-aicb.webp" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+      <p class="org">Asian Institute of Chartered Bankers</p>
+      <h3>Affiliate member, AICB</h3>
+      <p class="sub">Member of Malaysia’s professional body for bankers, since November 2025</p>
     </article>
   </div>
 </section>
@@ -625,10 +670,6 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
       <g class="pop"><path class="p" d="M98 52l2 5 5 1-4 3 1 5-4-3-5 3 2-5-4-3 5-1z"/></g>
     </g></svg>
   </header>
-  <div class="awshots">
-    <figure class="awshot"><div class="ph"><img src="/v2/img/a-prizes-960.webp" srcset="/v2/img/a-prizes-560.webp 560w, /v2/img/a-prizes-960.webp 960w" sizes="(max-width:819px) 46vw, 440px" width="960" height="720" alt="Three prize cheques and three trophies from UPM: the gold medal for best overall graduate, the Abdul Azim best graduate prize and the Hilti academic prize" loading="lazy" decoding="async"></div><figcaption>Three graduation prizes</figcaption></figure>
-    <figure class="awshot"><div class="ph"><img src="/v2/img/a-dean-960.webp" srcset="/v2/img/a-dean-560.webp 560w, /v2/img/a-dean-960.webp 960w" sizes="(max-width:819px) 46vw, 440px" width="960" height="720" alt="Irfan receiving his Dean’s List certificate on stage" loading="lazy" decoding="async"></div><figcaption>Dean’s List ceremony</figcaption></figure>
-  </div>
   <div class="awards">
     <div>
       <h3 class="subh">University level</h3>
@@ -829,11 +870,12 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
   <p class="more"><a class="btn" href="/blog/">Show More</a></p>
 </section>
 
-<!-- ============ STOP 12: faqs ============ -->
-<section class="stop" id="faqs" data-stop="12" data-name="FAQs" data-say="Ask away">
+<!-- ============ STOP 12: ask me directly ============ -->
+<section class="stop" id="ask" data-stop="12" data-name="Ask me" data-say="Ask away">
   <span class="stopmark" aria-hidden="true"><b>12</b><svg><use href="#ck"/></svg></span>
   <header class="sh">
-    <h2>FAQs</h2>
+    <h2>Ask me directly</h2>
+    <p class="intro">No FAQ here. Type your question and send it straight to me.</p>
     <svg class="spot" viewBox="0 -34 120 170" aria-hidden="true"><use href="#base"/><g class="pose">
       <circle class="ff" cx="53" cy="44" r="2.400"/><circle class="ff" cx="69" cy="44" r="2.400"/>
       <circle class="f" cx="60" cy="57" r="2.600"/>
@@ -841,25 +883,17 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
       <g class="pop"><path class="p" d="M94-6c0-7 10-8 10-1 0 5-5 4-5 10M99 9v.500" style="stroke-width:2.600"/></g>
     </g></svg>
   </header>
-  <div class="faqs">
-    <details class="faq" open>
-      <summary>Multiple hackathon wins - what drives me as a builder?</summary>
-      <p>Honestly? I love the thrill of building things from zero to something real. Winning multiple hackathons internationally wasn’t just about the prize money – it was about proving I could solve complex problems under pressure and walk away with bragging rights. What really gets me excited is taking an idea, coding it into existence, and watching people actually use it. Whether it’s Nota making it easier to jot down an idea or building analytics dashboards that make clients go “whoa, I can actually understand my data now” – I’m hooked on creating tools that just work.</p>
-    </details>
-    <details class="faq">
-      <summary>Computer Science graduate with a 3.95 CGPA - am I a robot or do I have a life?</summary>
-      <p>Plot twist: I’m definitely not a robot, though my coffee consumption might suggest otherwise. That 3.95 CGPA from UPM came from being obsessively curious and weirdly competitive about understanding how things work. But here’s the thing – while I was grinding through algorithms and data structures, I was also winning hackathons internationally, building side projects, and proving that you can be a nerd AND have a life. The secret? When you genuinely love what you’re studying, those late-night coding sessions feel less like work and more like leveling up in a really hard video game.</p>
-    </details>
-    <details class="faq">
-      <summary>What’s it like juggling a startup, academic research, and still having time to exist?</summary>
-      <p>Chaotic, caffeinated, and somehow fun? I’m currently working on my thesis, doing client projects, and somehow enrolled in both the Young Leaders Programme and FSTEP Banking Program. People ask how I manage it all, and honestly? I just really hate being bored. Plus everything connects – my academic work teaches me to think systematically, my startup teaches me that theory and practice are very different things, and my client work keeps me grounded in reality. It’s organized chaos, emphasis on organized... most days.</p>
-    </details>
-    <details class="faq">
-      <summary>Full-stack developer, entrepreneur, eternal student - what’s my philosophy on life?</summary>
-      <p>Move fast, build cool stuff, and don’t take yourself too seriously. I code in React, TypeScript, Node.js, and Python not because I’m trying to collect programming languages like Pokémon, but because the best tool depends on the problem. My 20s are basically my experimental phase – stack skills, take calculated risks, fail fast, learn faster. I’d rather try ten things and have seven fail spectacularly than play it safe and wonder “what if?” The worst outcome isn’t failure, it’s being boring enough that nobody remembers you tried.</p>
-    </details>
-  </div>
-  <p class="askme">Do you have any other questions? <a href="#hi">Ask me directly</a></p>
+  <!-- With the script: "Send by email" opens the visitor's mail app with the question filled in, and
+       "Ask on Instagram" copies the question, then opens a chat with Irfan. Without it, the form posts to the same mailto. -->
+  <form class="ask" id="askform" action="mailto:ahmadirfanghapar@gmail.com" method="post" enctype="text/plain">
+    <label class="asklbl hand" for="askq">your question</label>
+    <textarea id="askq" name="question" rows="3" maxlength="600" required placeholder="What was it like winning PayHack 2024?"></textarea>
+    <div class="askrow">
+      <button type="submit" class="btn fill">Send by email</button>
+      <a class="btn" id="askig" href="https://ig.me/m/irfanghapar" target="_blank" rel="noopener">Ask on Instagram<svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a>
+    </div>
+    <p class="asknote" id="asknote" role="status">Email opens your mail app with the question filled in. Instagram copies it first, so you can paste it into the chat.</p>
+  </form>
 </section>
 
 <!-- ============ END OF THE LINE: say hi ============ -->
@@ -911,7 +945,6 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
       <button type="button" data-pen="green" aria-pressed="false" aria-label="Green" style="--c:#0b7a54"></button>
       <button type="button" data-pen="pink" aria-pressed="false" aria-label="Pink" style="--c:#d6336c"></button>
     </div>
-    <p class="secret"><span class="kb">Psst: type “payhack”</span><span class="tp">Psst: tap the Champion tag</span></p>
   </div>
 </footer>
 
@@ -968,6 +1001,6 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 </dialog>
 
 <script src="/wp-content/themes/irfanghapar/js/lanyard.js?v=20261221" defer></script>
-<script src="/v2/site.js?v=20261225a" defer></script>
+<script src="/v2/site.js?v=20261226a" defer></script>
 </body>
 </html>

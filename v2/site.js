@@ -603,7 +603,7 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(mail).then(ok, fallback); else fallback();
   });
 
-  /* ---------- confetti (secret word, Champion tag) and fireworks (full card) ---------- */
+  /* ---------- confetti (Champion tag) and fireworks (full card) ---------- */
 
   function party() {
     if (reduce) return;
@@ -625,12 +625,33 @@
     }
   }
   on($('champ'), 'click', party);
-  var typed = '';
-  on(W, 'keydown', function (e) {
-    if (!e.key || e.key.length !== 1 || e.metaKey || e.ctrlKey || e.altKey) return;
-    typed = (typed + e.key.toLowerCase()).slice(-7);
-    if (typed === 'payhack') { typed = ''; party(); }
-  });
+
+  /* ---------- stop 12: ask me directly ---------- */
+  /* Nothing is sent from this page. Email hands the question to the visitor's own mail app;
+     Instagram copies it, then opens a chat with me (a chat link cannot carry text). */
+  (function () {
+    var form = $('askform'), q = $('askq'), note = $('asknote');
+    if (!form || !q) return;
+    function say(t) { if (note) note.textContent = t; }
+    on(form, 'submit', function (e) {
+      var t = q.value.replace(/^\s+|\s+$/g, ''), a;
+      if (!t) return;
+      e.preventDefault();
+      a = D.createElement('a');
+      a.href = form.getAttribute('action') + '?subject=' + encodeURIComponent('A question from irfan.engineer') + '&body=' + encodeURIComponent(t);
+      a.id = 'askmail';
+      a.hidden = true;
+      D.body.appendChild(a);
+      a.click();
+      D.body.removeChild(a);
+      say('Your mail app should open with the question filled in. If nothing opens, copy the email address in Say hi below.');
+    });
+    on($('askig'), 'click', function () {
+      var t = q.value.replace(/^\s+|\s+$/g, '');
+      if (!t || !navigator.clipboard || !navigator.clipboard.writeText) return;
+      navigator.clipboard.writeText(t).then(function () { say('Question copied. Paste it into the Instagram chat.'); }, function () {});
+    });
+  })();
 
   var fwBusy = false;
   function fireworks() {

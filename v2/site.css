@@ -331,7 +331,6 @@ html:not(.js) .frdots{display:none}
 @media (min-width:900px){
   .sites{columns:2;column-gap:48px;border-top:1px solid var(--line)}
   .sites li:first-child{border-top:0}
-  .sites li.brk{break-before:column}
 }
 
 /* stop 5: about */
@@ -421,11 +420,6 @@ button.tag:active{transform:scale(.94)}
 .awards{display:grid;gap:8px 48px;max-width:920px}
 @media (min-width:820px){.awards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .awards .subh{margin-top:4px}
-.awshots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:920px;margin-bottom:28px}
-@media (min-width:820px){.awshots{gap:20px}}
-.awshot{margin:0}
-.awshot .ph{border-radius:16px;overflow:hidden}
-.awshot figcaption{margin-top:8px;font-size:13.5px;line-height:1.35;color:var(--mute)}
 .medals{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .medals li{padding:13px 0;border-bottom:1px solid var(--line)}
 .medals b{display:block;font-weight:600;line-height:1.3}
@@ -467,16 +461,15 @@ button.tag:active{transform:scale(.94)}
 @media (hover:hover){.posts a:hover b{text-decoration:underline;text-decoration-color:var(--pop);text-decoration-thickness:1.5px;text-underline-offset:4px}.posts a:hover .ar{transform:translate(3px,-3px);color:var(--ink)}}
 .more{margin-top:22px}
 
-/* stop 12: faqs */
-.faqs{max-width:820px;border-top:1px solid var(--line)}
-.faq{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 2px;font-weight:600;font-size:17.5px;line-height:1.35;cursor:pointer}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/100% 1.6px no-repeat,linear-gradient(currentColor,currentColor) center/1.6px 100% no-repeat;transition:transform .2s}
-.faq[open] summary::after{transform:rotate(45deg)}
-.faq p{padding:0 2px 20px;max-width:68ch;font-size:16px;line-height:1.6;color:var(--mute)}
-.askme{margin-top:20px;color:var(--mute)}
-.askme a{color:var(--ink);font-weight:500}
+/* stop 12: ask me directly. A note to write on, and two ways to send it. */
+.ask{max-width:640px}
+.asklbl{display:block;width:max-content;margin:0 0 4px 4px;font-size:24px;transform:rotate(-2deg);transform-origin:0 100%}
+.ask textarea{display:block;width:100%;min-height:118px;margin:0;padding:14px 16px;border:1.5px solid var(--ink);border-radius:16px;background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--sans);resize:vertical;box-shadow:5px 6px 0 var(--ink);-webkit-appearance:none;appearance:none}
+.ask textarea::placeholder{color:var(--mute);opacity:1}
+.ask textarea:focus-visible{border-radius:16px}
+.askrow{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:22px}
+.askrow .ar{width:16px;height:16px}
+.asknote{max-width:34em;margin-top:14px;font-size:14.5px;line-height:1.45;color:var(--mute)}
 
 /* ---------- end of the line: the contact card ---------- */
 .finish{padding-bottom:8px}
@@ -535,8 +528,6 @@ button.tag:active{transform:scale(.94)}
 .pens button{position:relative;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:var(--c);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pens button::after{content:"";position:absolute;inset:-10px}
 .pens button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--ink)}
-.secret .tp{display:none}
-@media (hover:none){.secret .kb{display:none}.secret .tp{display:inline}}
 @media (min-width:1100px){.footin{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}}
 
 /* ---------- little Irfan on the line (wide screens) ---------- */
@@ -606,9 +597,24 @@ button.tag:active{transform:scale(.94)}
   @keyframes sheetin{from{transform:translateY(100%)}}
 }
 
-/* confetti for the secret word */
+/* confetti for the Champion tag */
 .conf{position:fixed;top:-24px;z-index:70;width:9px;height:14px;border-radius:2px;background:var(--pop);pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(112vh) rotate(540deg)}}
+
+/* ---------- hello: a few greetings on a sheet that lifts to open the page ----------
+   Only shown when the head script puts "hello" on <html>. The words are timed by the script after <body>;
+   the default delay here lifts the sheet on its own if that script ever fails. */
+.veil{display:none}
+.hello .veil{position:fixed;inset:0;z-index:200;display:grid;align-content:center;justify-items:center;gap:6px;padding:0 20px 6vh;background:var(--paper);border-bottom:1.5px solid var(--ink);box-shadow:0 14px 40px -18px rgba(22,19,15,.35);animation:veilup .62s cubic-bezier(.76,0,.24,1) 2s forwards}
+.veilme{display:block;width:clamp(70px,19vw,100px);height:auto;overflow:visible}
+.veilword{position:relative;display:grid;justify-items:center;align-items:center;min-height:1.3em;font:600 clamp(52px,16.5vw,116px)/1.3 var(--disp);font-stretch:84%;letter-spacing:-.02em;color:var(--ink)}
+.veilword span{grid-area:1/1;white-space:nowrap;opacity:0;animation:veilshow 150ms linear}
+.veilword span.last{animation-fill-mode:forwards}
+.veilword::after{content:"";position:absolute;left:50%;bottom:-.02em;width:1.9em;height:.16em;margin-left:-.95em;background:var(--pop);-webkit-mask:var(--squig) 0 0/100% 100% no-repeat;mask:var(--squig) 0 0/100% 100% no-repeat}
+@keyframes veilshow{from,to{opacity:1}}
+@keyframes veilup{to{transform:translateY(-102%);visibility:hidden}}
+/* the same lift, started afresh when a tap, key or scroll skips the greetings */
+@keyframes veilskip{to{transform:translateY(-102%);visibility:hidden}}
 
 /* ============================================================
    The pen. A hand-drawn layer over the clean base: handwritten
@@ -642,9 +648,13 @@ button.tag:active{transform:scale(.94)}
   .avail i{margin:2px 0 0}
 }
 
-/* hero */
-.hi-note{display:inline-block;margin:0 0 6px;font-size:25px;transform:rotate(-3deg)}
-@media (min-width:821px){.hi-note{font-size:28px;margin:0 0 8px 2px;transform-origin:0 100%}}
+/* hero: the greeting is written by hand above the name, and writes itself in when the page opens */
+h1 .hey{display:block;width:max-content;max-width:100%;margin:0 auto .1em;padding:0 .08em;font:700 1.04em/1 var(--hand);font-stretch:normal;letter-spacing:0;color:var(--pop);transform:rotate(-4deg);transform-origin:50% 100%}
+h1 .iam{display:block}
+@media (min-width:821px){h1 .hey{margin-inline:-.06em 0;transform-origin:0 100%}}
+.js h1 .hey{animation:write .75s cubic-bezier(.4,.5,.3,1) .12s both}
+.js.hello h1 .hey{animation:none;clip-path:inset(-40% 100% -40% -8%)}
+@keyframes write{from{clip-path:inset(-40% 100% -40% -8%)}to{clip-path:inset(-40% -8% -40% -8%)}}
 
 /* a short pen flick under every section heading, drawn when its stamp lands */
 .sh h2::after{content:"";display:block;width:104px;height:9px;margin-top:9px;background:var(--pop);-webkit-mask:var(--squig) 0 0/100% 100% no-repeat;mask:var(--squig) 0 0/100% 100% no-repeat}
