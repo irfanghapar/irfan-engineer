@@ -1,6 +1,6 @@
 # Irfan Ghapar
 
-> Software engineer in Kuala Lumpur, Malaysia. PayHack 2024 champion, UPM gold medallist, and the builder behind Fynecta, Nota and Freedium.
+> DevOps and software engineer in Kuala Lumpur, Malaysia. PayHack 2024 champion, UPM gold medallist, and the builder behind Fynecta, Nota and Freedium.
 
 This is the personal site of Irfan Ghapar (irfan.engineer). It holds his work history, the things he has built, his awards and his writing.
 

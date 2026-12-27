@@ -320,6 +320,8 @@ html:not(.js) .frdots{display:none}
 .tabs{display:inline-flex;max-width:100%;gap:2px;padding:3px;border:1px solid var(--line);border-radius:13px;background:var(--soft)}
 .tabs button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border:0;border-radius:10px;background:none;font:500 14.5px/1 var(--sans);color:var(--mute);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .tabs button b{font:600 15.5px/1 var(--num)}
+/* the narrowest phones: three tabs still fit on one line */
+@media (max-width:359px){.tabs button{gap:5px;padding:0 9px;font-size:14px}}
 .tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(22,19,15,.14)}
 #sitepanel{margin-top:14px}
 .sites{list-style:none;margin:0;padding:0}
@@ -339,15 +341,13 @@ html:not(.js) .frdots{display:none}
 
 /* stop 5: about */
 .about{display:grid;gap:28px}
-.abt{display:grid;gap:14px;align-content:start;max-width:620px}
-.abt p{color:var(--mute)}
-.abt .big{font-size:clamp(19px,2.3vw,23px);line-height:1.45;font-weight:500;letter-spacing:-.01em;color:var(--ink);text-wrap:pretty}
+/* no picture here any more (it moved onto the badge), so the opening line is set large and carries the section */
+.abt{display:grid;gap:14px;align-content:start;max-width:820px}
+.abt p{max-width:620px;color:var(--mute)}
+.abt .big{max-width:none;font-size:clamp(21px,2.9vw,30px);line-height:1.28;font-weight:500;letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
 .abt h3{font:600 22px/1.2 var(--sans);letter-spacing:-.015em;margin-top:10px;text-wrap:balance}
 .abt .links{display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:500;color:var(--ink)}
 .abt .links a{display:inline-flex;align-items:center;min-height:44px}
-.me{margin:0;padding-top:16px;border-radius:22px;background:var(--soft);overflow:hidden;max-width:420px}
-.me img{width:100%}
-@media (min-width:860px){.about{grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);align-items:start;gap:48px}}
 .stats{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
 .stats li{min-width:0;padding:18px 0 0}
 .stats li:first-child{grid-column:1/-1;padding-bottom:16px;border-bottom:1px solid var(--line)}

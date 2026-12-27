@@ -61,7 +61,7 @@
 
   /* ---------- hero: rotating role ---------- */
 
-  var roles = ['Full Stack', 'Fintech', 'React & Next.js', 'DevOps'], roleI = 0;
+  var roles = ['DevOps', 'Full Stack', 'Fintech', 'React & Next.js'], roleI = 0;
   if (!reduce && $('role')) {
     setInterval(function () {
       var r = $('role');
@@ -731,7 +731,7 @@
   (function () {
     if (reduce || !W.IntersectionObserver) return;
     var kinds = [['.stop .sh', 'head'], ['.trip li', 'row'], ['.sites li', 'row'], ['.medals li', 'row'], ['.posts li', 'row'], ['.tools li', 'pop'],
-      ['.stats li', 'up'], ['.proj', 'card'], ['.cert', 'card'], ['.railwrap', 'up'], ['.about .me', 'card'], ['.ask', 'card'], ['.finish .panel', 'card']];
+      ['.stats li', 'up'], ['.proj', 'card'], ['.cert', 'card'], ['.railwrap', 'up'], ['.ask', 'card'], ['.finish .panel', 'card']];
     var armed = false, io, ALL = ['rv', 'rv-in', 'rv-head', 'rv-row', 'rv-pop', 'rv-up', 'rv-card'];
     /* numbers count up to their value: "RM33k+", "25", "3.95" */
     function countUp(box) {

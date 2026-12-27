@@ -11,7 +11,7 @@
     email: 'ahmadirfanghapar@gmail.com',
     place: 'Kuala Lumpur, MY',
     strapText: 'irfan.engineer',
-    photo: '/v2/img/irfan-ghapar.webp',
+    photo: '/v2/img/irfan-ghapar-portrait.webp',
     signature: '/v2/img/badge-signature.webp',
     logo: '/v2/img/badge-logo.svg'
   };
