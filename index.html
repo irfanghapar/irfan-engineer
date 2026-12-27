@@ -48,7 +48,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 </style>
 <link rel="stylesheet" href="/v2/lanyard.css?v=20261227">
 <!-- CSS and JS are cached for a year by vercel.json: bump ?v= whenever one of them changes. -->
-<link rel="stylesheet" href="/v2/site.css?v=20261226e">
+<link rel="stylesheet" href="/v2/site.css?v=20261227b">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -82,7 +82,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
     "@id": "https://irfan.engineer/#person"
    },
    "dateCreated": "2025-07-05T14:16:13+00:00",
-   "dateModified": "2026-12-27T22:47:39+08:00",
+   "dateModified": "2026-12-27T23:03:05+08:00",
    "primaryImageOfPage": {
     "@type": "ImageObject",
     "url": "https://irfan.engineer/v2/img/irfan-ghapar-software-engineer.jpg",
@@ -301,10 +301,10 @@ setTimeout(finish,t+5400)})();
   </a>
   <p class="avail"><svg class="doo up" viewBox="0 0 22 30" aria-hidden="true"><use href="#d-up"/></svg><svg class="doo lf" viewBox="0 0 40 24" aria-hidden="true"><use href="#d-arw"/></svg><span class="hand">open to <br>opportunities</span><i aria-hidden="true"></i></p>
   <nav class="nav" aria-label="Sections">
-    <a href="#built">Work</a>
-    <a href="#websites">Websites</a>
     <a href="#about">About</a>
     <a href="#hackathons">Wins</a>
+    <a href="#built">Work</a>
+    <a href="#websites">Websites</a>
     <a href="#words">Kind words</a>
     <a href="#hi">Say hi</a>
   </nav>
@@ -366,9 +366,36 @@ setTimeout(finish,t+5400)})();
 
 <div class="journey" id="journey">
 
-<!-- ============ STOP 2: where i've been ============ -->
-<section class="stop first" id="roles" data-stop="2" data-name="Where I’ve been" data-say="8 roles so far">
+<!-- ============ STOP 2: about me ============ -->
+<section class="stop first" id="about" data-stop="2" data-name="About me" data-say="The story bit">
   <span class="stopmark" aria-hidden="true"><b>2</b><svg><use href="#ck"/></svg></span>
+  <header class="sh">
+    <h2>About me</h2>
+    <svg class="spot" viewBox="0 -34 120 170" aria-hidden="true"><use href="#base"/><g class="pose">
+      <path class="f" d="M48 46c2-2 6-2 8 0M64 46c2-2 6-2 8 0M53 55c4 4 10 4 14 0"/>
+      <path class="s" d="M32 88c-6 4-8 10-7 16M88 88c4 0 7-1 9-3"/>
+      <path class="fw" d="M94 78h16v11c0 5-3 7-8 7s-8-2-8-7z"/><path class="s" d="M110 81c5 0 5 8 0 8"/>
+      <path class="p steam" d="M98 72c-3-4 3-6 0-10"/><path class="p steam" style="animation-delay:.7s" d="M106 72c-3-4 3-6 0-10"/>
+    </g></svg>
+  </header>
+  <div class="about">
+    <div class="abt">
+      <p class="big">Award-winning engineer who turns complex problems into tools that just work.</p>
+      <p>Multiple hackathon champion. I love fintech and the quiet work that makes systems dependable: architecture, automation and observability.</p>
+      <p class="links"><a href="https://www.instagram.com/irfanghapar/" target="_blank" rel="noopener">@irfanghapar</a><a href="https://github.com/irfanghapar" target="_blank" rel="noopener">github.com/irfanghapar</a></p>
+    </div>
+    <figure class="me"><img src="/v2/img/me.webp" width="720" height="638" alt="Irfan Ghapar, smiling, in a light blue shirt" loading="lazy" decoding="async"></figure>
+  </div>
+  <ul class="stats">
+    <li><b>RM33k+</b><span>hackathon prize money</span></li>
+    <li><b>9</b><span>awards</span></li>
+    <li><b>25</b><span>websites made</span></li>
+  </ul>
+</section>
+
+<!-- ============ STOP 3: where i've been ============ -->
+<section class="stop" id="roles" data-stop="3" data-name="Where I’ve been" data-say="8 roles so far">
+  <span class="stopmark" aria-hidden="true"><b>3</b><svg><use href="#ck"/></svg></span>
   <header class="sh">
     <h2>Where I’ve been</h2>
     <p class="intro">Eight roles so far, from intern to assistant manager.</p>
@@ -380,20 +407,195 @@ setTimeout(finish,t+5400)})();
     </g></svg>
   </header>
   <ol class="trip">
-    <li class="now"><img class="colo" src="/v2/img/co-bankislam.webp" alt="Bank Islam" width="80" height="44" loading="lazy" decoding="async"><h3>Software Engineer – Assistant Manager</h3><p class="meta"><b>BIMB, Young Leaders Programme 2025</b><span>Sep 2025 – now</span></p></li>
-    <li><img class="colo" src="/v2/img/co-heifereum.webp" alt="Heifereum" width="80" height="44" loading="lazy" decoding="async"><h3>Full Stack Developer</h3><p class="meta"><b>Heifereum</b><span>Oct 2024 – Oct 2025</span></p></li>
-    <li><img class="colo" src="/v2/img/co-bankrakyat.webp" alt="Bank Rakyat" width="80" height="44" loading="lazy" decoding="async"><h3>Front End Developer</h3><p class="meta"><b>Bank Rakyat (contract)</b><span>Sep 2025 – Jan 2026</span></p></li>
-    <li><img class="colo" src="/v2/img/co-beu.webp" alt="Be U by Bank Islam" width="80" height="44" loading="lazy" decoding="async"><h3>Product Engineer Intern</h3><p class="meta"><b>Be U</b><span>Jul 2024 – Sep 2024</span></p></li>
-    <li><img class="colo" src="/v2/img/co-hilti.webp" alt="Hilti" width="80" height="44" loading="lazy" decoding="async"><h3>Part Time System Tester</h3><p class="meta"><b>Hilti</b><span>Mar 2024 – Sep 2024</span></p></li>
-    <li><img class="colo" src="/v2/img/co-upm.webp" alt="Universiti Putra Malaysia" width="80" height="44" loading="lazy" decoding="async"><h3>Part Time Teaching Assistant</h3><p class="meta"><b>UPM</b><span>Mar 2024 – Jul 2024</span></p></li>
-    <li><img class="colo" src="/v2/img/co-zanko.webp" alt="Zanko" width="80" height="44" loading="lazy" decoding="async"><h3>Front End Developer</h3><p class="meta"><b>Zanko (apprenticeship)</b><span>Mar 2024 – Jul 2024</span></p></li>
-    <li><img class="colo" src="/v2/img/co-gamuda.webp" alt="Gamuda" width="80" height="44" loading="lazy" decoding="async"><h3>Full Stack Developer Intern</h3><p class="meta"><b>Gamuda</b><span>Jul 2023 – Sep 2023</span></p></li>
+    <li class="now"><img class="colo" src="/v2/img/co-bankislam.webp" alt="Bank Islam" width="80" height="44" loading="lazy" decoding="async"><h3>Software Engineer – Assistant Manager</h3><p class="meta"><b>BIMB, Young Leaders Programme 2025</b><span>Sep 2025 – now</span></p><p class="stage hand">After graduating</p></li>
+    <li><img class="colo" src="/v2/img/co-heifereum.webp" alt="Heifereum" width="80" height="44" loading="lazy" decoding="async"><h3>Full Stack Developer</h3><p class="meta"><b>Heifereum</b><span>Oct 2024 – Oct 2025</span></p><p class="stage hand">Final year of degree</p></li>
+    <li><img class="colo" src="/v2/img/co-bankrakyat.webp" alt="Bank Rakyat" width="80" height="44" loading="lazy" decoding="async"><h3>Front End Developer</h3><p class="meta"><b>Bank Rakyat (contract)</b><span>Sep 2025 – Jan 2026</span></p><p class="stage hand">After graduating</p></li>
+    <li><img class="colo" src="/v2/img/co-beu.webp" alt="Be U by Bank Islam" width="80" height="44" loading="lazy" decoding="async"><h3>Product Engineer Intern</h3><p class="meta"><b>Be U</b><span>Jul 2024 – Sep 2024</span></p><p class="stage hand">3rd year, semester break</p></li>
+    <li><img class="colo" src="/v2/img/co-hilti.webp" alt="Hilti" width="80" height="44" loading="lazy" decoding="async"><h3>Part Time System Tester</h3><p class="meta"><b>Hilti</b><span>Mar 2024 – Sep 2024</span></p><p class="stage hand">3rd year of degree</p></li>
+    <li><img class="colo" src="/v2/img/co-upm.webp" alt="Universiti Putra Malaysia" width="80" height="44" loading="lazy" decoding="async"><h3>Part Time Teaching Assistant</h3><p class="meta"><b>UPM</b><span>Mar 2024 – Jul 2024</span></p><p class="stage hand">3rd year of degree</p></li>
+    <li><img class="colo" src="/v2/img/co-zanko.webp" alt="Zanko" width="80" height="44" loading="lazy" decoding="async"><h3>Front End Developer</h3><p class="meta"><b>Zanko (apprenticeship)</b><span>Mar 2024 – Jul 2024</span></p><p class="stage hand">3rd year of degree</p></li>
+    <li><img class="colo" src="/v2/img/co-gamuda.webp" alt="Gamuda" width="80" height="44" loading="lazy" decoding="async"><h3>Full Stack Developer Intern</h3><p class="meta"><b>Gamuda</b><span>Jul 2023 – Sep 2023</span></p><p class="stage hand">2nd year, semester break</p></li>
   </ol>
 </section>
 
-<!-- ============ STOP 3: things i've built ============ -->
-<section class="stop" id="built" data-stop="3" data-name="Things I’ve built" data-say="Shipping…">
-  <span class="stopmark" aria-hidden="true"><b>3</b><svg><use href="#ck"/></svg></span>
+<!-- ============ STOP 4: school ============ -->
+<section class="stop" id="school" data-stop="4" data-name="School" data-say="Nerd era">
+  <span class="stopmark" aria-hidden="true"><b>4</b><svg><use href="#ck"/></svg></span>
+  <header class="sh">
+    <h2>School</h2>
+    <svg class="spot" viewBox="0 -34 120 170" aria-hidden="true"><use href="#base"/><g class="pose">
+      <path d="M34 14l27-10 27 10-27 10z" style="fill:var(--hair);stroke:var(--ink);stroke-width:2.200;stroke-linejoin:round"/><path class="p" d="M86 15v14M86 29l-3 6M86 29l3 6"/>
+      <circle class="ff" cx="52" cy="46" r="2.400"/><circle class="ff" cx="68" cy="46" r="2.400"/>
+      <path class="f" d="M52 54c4 5 12 5 16 0"/>
+      <path class="s" d="M32 88c-6 4-8 10-7 16M88 86c6-2 10-6 12-12"/>
+      <path class="fw" d="M94 62l14 6-3 8-14-6z"/>
+    </g></svg>
+  </header>
+  <div class="certs">
+    <article class="cert deg">
+      <div>
+        <p class="org">University Putra Malaysia</p>
+        <h3>Bachelor of Software Engineering with Honours</h3>
+        <p class="notes"><span class="note">First Class</span><span class="note">Gold medal, best overall graduate</span></p>
+        <p class="sub fyp">Final-year project: Irex AI CRM Front Desk, a WhatsApp chatbot for customer service.</p>
+      </div>
+      <p class="score"><b>3.95</b><span>CGPA</span></p>
+    </article>
+    <article class="cert deg">
+      <div>
+        <p class="org">ASiD</p>
+        <h3>Foundation in Engineering</h3>
+      </div>
+      <p class="score"><b>4.00</b><span>CGPA</span></p>
+    </article>
+  </div>
+  <h3 class="subh">On campus</h3>
+  <ul class="medals campus">
+    <li><b>Creative Lead</b><span>Google Developer Student Club, UPM</span></li>
+    <li><b>College Representative Council</b><span>University Putra Malaysia</span></li>
+    <li><b>Head of Finance</b><span>Software Engineering Club, UPM</span></li>
+  </ul>
+  <h3 class="subh">Verified credentials</h3>
+  <div class="certs">
+    <a class="cert link" href="https://www.coursera.org/account/accomplishments/specialization/certificate/MQ8WEY5LE4X3" target="_blank" rel="noopener">
+      <span class="clogo"><i class="tk" style="--i:12"></i></span>
+      <p class="org">Google</p>
+      <h3>Certified Google Professional UX Design</h3>
+      <p class="sub">Google Professional UX Design Certification, December 2023</p>
+      <span class="see">See the certificate<svg class="ar" aria-hidden="true"><use href="#ar"/></svg></span>
+    </a>
+    <a class="cert link" href="https://drive.google.com/file/d/1V7MmjbGGmae-TywEtF6SjV-L4Fic-8fQ/view?usp=sharing" target="_blank" rel="noopener">
+      <span class="clogo full"><img src="/v2/img/abs.webp" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+      <p class="org">Asian Banking School</p>
+      <h3>Certified Financial Sector Talent</h3>
+      <p class="sub">Asian Banking School Certification, FSTEP, September to December 2025</p>
+      <span class="see">See the certificate<svg class="ar" aria-hidden="true"><use href="#ar"/></svg></span>
+    </a>
+    <article class="cert">
+      <span class="clogo wide"><img src="/v2/img/c-mbot.webp" alt="" width="420" height="210" loading="lazy" decoding="async"></span>
+      <p class="org">Malaysia Board of Technologists</p>
+      <h3>Graduate Technologist</h3>
+      <p class="sub">Registered with MBOT in information and communication technology, August 2026</p>
+    </article>
+    <article class="cert">
+      <span class="clogo full"><img src="/v2/img/c-aicb.webp" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+      <p class="org">Asian Institute of Chartered Bankers</p>
+      <h3>Affiliate member, AICB</h3>
+      <p class="sub">Member of Malaysia’s professional body for bankers, since November 2025</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ STOP 5: hackathons ============ -->
+<section class="stop" id="hackathons" data-stop="5" data-name="Hackathons" data-say="RM33k total!">
+  <span class="stopmark" aria-hidden="true"><b>5</b><svg><use href="#ck"/></svg></span>
+  <header class="sh">
+    <h2>Hackathons</h2>
+    <p class="intro">RM33k+ in prize money, plus a global Top 50 finish.</p>
+    <svg class="spot" viewBox="0 -34 120 170" aria-hidden="true"><use href="#base"/><g class="pose">
+      <path class="f" d="M48 46c2-3 6-3 8 0M64 46c2-3 6-3 8 0"/>
+      <path class="f ff" d="M51 53c4 8 14 8 18 0z"/>
+      <path class="s" d="M36 82c-12-20-9-58 14-78M84 82c12-20 9-58-14-78"/>
+      <path class="fp" d="M50-28h20v8c0 7-4 11-10 11s-10-4-10-11z"/>
+      <path class="s" d="M50-28h20v8c0 7-4 11-10 11s-10-4-10-11zM50-25h-5c0 6 2 9 6 9M70-25h5c0 6-2 9-6 9M60-9v6M53-2h14"/>
+      <g class="pop"><path class="p" d="M92-22l2 5 5 1-4 3 1 5-4-3-5 3 2-5-4-3 5-1z"/></g>
+    </g></svg>
+  </header>
+
+  <div class="railwrap">
+    <div class="rail" tabindex="0" role="group" aria-label="Hackathons. Swipe or use the arrow keys for more.">
+      <article class="shot">
+        <div class="ph">
+          <img src="/v2/img/h-payhack-960.webp" srcset="/v2/img/h-payhack-560.webp 560w, /v2/img/h-payhack-960.webp 960w" sizes="(max-width:719px) 84vw, 440px" width="960" height="720" alt="The winning team on stage at PayHack 2024, under screens reading Grand Champion RM20,000" loading="lazy" decoding="async">
+          <button type="button" class="tag champ" id="champ" aria-label="Champion. Press to celebrate.">Champion</button>
+        </div>
+        <div class="shotin">
+          <h3>PayHack 2024</h3>
+          <p class="made">Built <a href="https://dev.to/irfanghapar/building-duitwise-a-personal-financial-management-solution-for-malaysia-8n1" target="_blank" rel="noopener">DuitWise</a></p>
+          <ul class="pts"><li>Champion among senior engineers from Malaysia’s top banks.</li><li>Led system architecture, API integration, and pitching strategy.</li><li>Built a production-ready Open Finance solution in 24 hours.</li><li>Outperformed teams from Maybank, CIMB, RHB, Public Bank, AmBank.</li></ul>
+          <p class="prize"><span>Prize</span><b>RM20,000</b></p>
+        </div>
+      </article>
+      <article class="shot">
+        <div class="ph">
+          <img src="/v2/img/h-penang-960.webp" srcset="/v2/img/h-penang-560.webp 560w, /v2/img/h-penang-960.webp 960w" sizes="(max-width:719px) 84vw, 440px" width="960" height="720" alt="The team holding a first runner-up prize board at the Penang competition" loading="lazy" decoding="async">
+          <span class="tag">2nd place</span>
+        </div>
+        <div class="shotin">
+          <h3>Penang Global Hackathon</h3>
+          <p class="made">Built <b>Tour Inn</b></p>
+          <ul class="pts"><li>Ranked 2nd among 500+ international participants.</li><li>Delivered an end-to-end solution addressing real-world challenges.</li><li>Strong focus on usability, scalability, and impact.</li></ul>
+          <p class="prize"><span>Prize</span><b>RM3,000</b></p>
+        </div>
+      </article>
+      <article class="shot">
+        <div class="ph">
+          <img src="/v2/img/h-varsity-960.webp" srcset="/v2/img/h-varsity-560.webp 560w, /v2/img/h-varsity-960.webp 960w" sizes="(max-width:719px) 84vw, 440px" width="960" height="720" alt="Holding the Varsity Hackathon 2024 first runner-up cheque for RM10,000" loading="lazy" decoding="async">
+          <span class="tag">2nd place</span>
+        </div>
+        <div class="shotin">
+          <h3>Varsity Global Hackathon</h3>
+          <p class="made">Built <b>Rice Rescue</b></p>
+          <ul class="pts"><li>Led technical direction and system design.</li><li>Competed against 1,500+ global teams.</li><li>Delivered a scalable, high-performance solution under time pressure.</li></ul>
+          <p class="prize"><span>Prize</span><b>RM10,000</b></p>
+        </div>
+      </article>
+      <article class="shot">
+        <div class="ph fit">
+          <img src="/v2/img/h-gamers.webp" width="600" height="600" alt="Global Gamers Challenge poster by Global Citizen and Flutter" loading="lazy" decoding="async">
+          <span class="tag">Top 50</span>
+        </div>
+        <div class="shotin">
+          <h3>Google Global Gamers Challenge</h3>
+          <p class="made">Built <b>Ocean Oasis</b></p>
+          <ul class="pts"><li>Selected Top 50 worldwide.</li><li>8-week global sustainability-focused challenge by Google.</li><li>Combined game mechanics with real-world sustainability impact.</li></ul>
+          <p class="prize"><span>Participants</span><b>3,400+</b></p>
+        </div>
+      </article>
+    </div>
+    <div class="railnav"><button type="button" class="iconbtn sm" data-prev aria-label="Previous hackathon"><svg class="ar" aria-hidden="true"><use href="#chl"/></svg></button><span class="railcount" aria-hidden="true">1 / 4</span><button type="button" class="iconbtn sm" data-next aria-label="Next hackathon"><svg class="ar" aria-hidden="true"><use href="#chr"/></svg></button></div>
+  </div>
+</section>
+
+<!-- ============ STOP 6: awards ============ -->
+<section class="stop" id="awards" data-stop="6" data-name="Awards" data-say="Shiny things">
+  <span class="stopmark" aria-hidden="true"><b>6</b><svg><use href="#ck"/></svg></span>
+  <header class="sh">
+    <h2>Awards</h2>
+    <svg class="spot" viewBox="0 -34 120 170" aria-hidden="true"><use href="#base"/><g class="pose">
+      <path class="f" d="M48 46c2-3 6-3 8 0M64 46c2-3 6-3 8 0M52 54c4 5 12 5 16 0"/>
+      <path class="s" d="M32 88c-9 2-10 10-3 13M88 88c9 2 10 10 3 13"/>
+      <path d="M52 71l8 15 8-15" style="fill:none;stroke:var(--skin);stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round"/>
+      <circle cx="60" cy="91" r="7" style="fill:#ffd23f;stroke:var(--ink);stroke-width:2"/>
+      <g class="pop"><path class="p" d="M98 52l2 5 5 1-4 3 1 5-4-3-5 3 2-5-4-3 5-1z"/></g>
+    </g></svg>
+  </header>
+  <div class="awards">
+    <div>
+      <h3 class="subh">University level</h3>
+      <ul class="medals">
+        <li><b>Gold Medal for Best Overall Graduate</b><span>Faculty of Computer Science and Information Technology, UPM</span></li>
+        <li><b>Best Graduate in Software Engineering</b><span>Abdul Azim Best Graduate Award</span></li>
+        <li><b>Best Academic Achievement in Software Engineering</b><span>by Hilti</span></li>
+        <li><b>Vice Chancellor’s List</b><span>Two semesters for scoring CGPA 4.00</span></li>
+        <li><b>Dean’s List Award</b><span>Every semester (GPA above 3.75)</span></li>
+        <li><b>Gamuda Scholarship</b><span>Yayasan Gamuda, awarded in 2022</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="subh">Foundation level</h3>
+      <ul class="medals">
+        <li><b>Chancellor’s Award</b><span>Both semesters (CGPA 4.00)</span></li>
+        <li><b>Director’s Award</b><span>Both semesters</span></li>
+        <li><b>Top 10% ranking out of 5,000 students</b><span>Foundation in Engineering, ASiD</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STOP 7: things i've built ============ -->
+<section class="stop" id="built" data-stop="7" data-name="Things I’ve built" data-say="Shipping…">
+  <span class="stopmark" aria-hidden="true"><b>7</b><svg><use href="#ck"/></svg></span>
   <header class="sh">
     <h2>Things I’ve built</h2>
     <p class="intro">Two side projects. Have a play with each one.</p>
@@ -463,9 +665,9 @@ setTimeout(finish,t+5400)})();
   </div>
 </section>
 
-<!-- ============ STOP 4: every website i've made ============ -->
-<section class="stop" id="websites" data-stop="4" data-name="Every website" data-say="25 and counting">
-  <span class="stopmark" aria-hidden="true"><b>4</b><svg><use href="#ck"/></svg></span>
+<!-- ============ STOP 8: every website i've made ============ -->
+<section class="stop" id="websites" data-stop="8" data-name="Every website" data-say="25 and counting">
+  <span class="stopmark" aria-hidden="true"><b>8</b><svg><use href="#ck"/></svg></span>
   <header class="sh">
     <h2>Every website I’ve made</h2>
     <p class="intro">Twenty-five so far, for clients and for Heifereum. The ones with an arrow are live.</p>
@@ -516,209 +718,6 @@ setTimeout(finish,t+5400)})();
     </ul>
     <!-- On phones the list starts at eight rows; site.js shows this button and unfolds the rest. -->
     <p class="sitesmore" hidden><button type="button" class="btn" id="sitesmore">Show all 25</button></p>
-  </div>
-</section>
-
-<!-- ============ STOP 5: about me ============ -->
-<section class="stop" id="about" data-stop="5" data-name="About me" data-say="The story bit">
-  <span class="stopmark" aria-hidden="true"><b>5</b><svg><use href="#ck"/></svg></span>
-  <header class="sh">
-    <h2>About me</h2>
-    <svg class="spot" viewBox="0 -34 120 170" aria-hidden="true"><use href="#base"/><g class="pose">
-      <path class="f" d="M48 46c2-2 6-2 8 0M64 46c2-2 6-2 8 0M53 55c4 4 10 4 14 0"/>
-      <path class="s" d="M32 88c-6 4-8 10-7 16M88 88c4 0 7-1 9-3"/>
-      <path class="fw" d="M94 78h16v11c0 5-3 7-8 7s-8-2-8-7z"/><path class="s" d="M110 81c5 0 5 8 0 8"/>
-      <path class="p steam" d="M98 72c-3-4 3-6 0-10"/><path class="p steam" style="animation-delay:.7s" d="M106 72c-3-4 3-6 0-10"/>
-    </g></svg>
-  </header>
-  <div class="about">
-    <div class="abt">
-      <p class="big">Award-winning engineer and problem-solver who turns complex challenges into elegant solutions. Multiple hackathon champion passionate about fintech innovation and building tools that just work.</p>
-      <h3>Behind every resilient platform is an even greater story</h3>
-      <p>Every reliable system has a starting point. The narrative behind architecture, automation, and observability is what turns deployments into dependable products. We believe understanding that journey is paramount.</p>
-      <p class="links"><a href="https://www.instagram.com/irfanghapar/" target="_blank" rel="noopener">@irfanghapar</a><a href="https://github.com/irfanghapar" target="_blank" rel="noopener">github.com/irfanghapar</a></p>
-    </div>
-    <figure class="me"><img src="/v2/img/me.webp" width="720" height="638" alt="Irfan Ghapar, smiling, in a light blue shirt" loading="lazy" decoding="async"></figure>
-  </div>
-  <ul class="stats">
-    <li><b>RM33k+</b><span>hackathon prize money</span></li>
-    <li><b>9</b><span>awards</span></li>
-    <li><b>25</b><span>websites made</span></li>
-  </ul>
-</section>
-
-<!-- ============ STOP 6: school ============ -->
-<section class="stop" id="school" data-stop="6" data-name="School" data-say="Nerd era">
-  <span class="stopmark" aria-hidden="true"><b>6</b><svg><use href="#ck"/></svg></span>
-  <header class="sh">
-    <h2>School</h2>
-    <svg class="spot" viewBox="0 -34 120 170" aria-hidden="true"><use href="#base"/><g class="pose">
-      <path d="M34 14l27-10 27 10-27 10z" style="fill:var(--hair);stroke:var(--ink);stroke-width:2.200;stroke-linejoin:round"/><path class="p" d="M86 15v14M86 29l-3 6M86 29l3 6"/>
-      <circle class="ff" cx="52" cy="46" r="2.400"/><circle class="ff" cx="68" cy="46" r="2.400"/>
-      <path class="f" d="M52 54c4 5 12 5 16 0"/>
-      <path class="s" d="M32 88c-6 4-8 10-7 16M88 86c6-2 10-6 12-12"/>
-      <path class="fw" d="M94 62l14 6-3 8-14-6z"/>
-    </g></svg>
-  </header>
-  <div class="certs">
-    <article class="cert deg">
-      <div>
-        <p class="org">University Putra Malaysia</p>
-        <h3>Bachelor of Software Engineering with Honours</h3>
-        <p class="notes"><span class="note">First Class</span><span class="note">Gold medal, best overall graduate</span></p>
-        <p class="sub fyp">Final-year project: Irex AI CRM Front Desk, a WhatsApp chatbot for customer service.</p>
-      </div>
-      <p class="score"><b>3.95</b><span>CGPA</span></p>
-    </article>
-    <article class="cert deg">
-      <div>
-        <p class="org">ASiD</p>
-        <h3>Foundation in Engineering</h3>
-      </div>
-      <p class="score"><b>4.00</b><span>CGPA</span></p>
-    </article>
-  </div>
-  <h3 class="subh">On campus</h3>
-  <ul class="medals campus">
-    <li><b>Creative Lead</b><span>Google Developer Student Club, UPM</span></li>
-    <li><b>College Representative Council</b><span>University Putra Malaysia</span></li>
-    <li><b>Head of Finance</b><span>Software Engineering Club, UPM</span></li>
-  </ul>
-  <h3 class="subh">Verified credentials</h3>
-  <div class="certs">
-    <a class="cert link" href="https://www.coursera.org/account/accomplishments/specialization/certificate/MQ8WEY5LE4X3" target="_blank" rel="noopener">
-      <span class="clogo"><i class="tk" style="--i:12"></i></span>
-      <p class="org">Google</p>
-      <h3>Certified Google Professional UX Design</h3>
-      <p class="sub">Google Professional UX Design Certification, December 2023</p>
-      <span class="see">See the certificate<svg class="ar" aria-hidden="true"><use href="#ar"/></svg></span>
-    </a>
-    <a class="cert link" href="https://drive.google.com/file/d/1V7MmjbGGmae-TywEtF6SjV-L4Fic-8fQ/view?usp=sharing" target="_blank" rel="noopener">
-      <span class="clogo full"><img src="/v2/img/abs.webp" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
-      <p class="org">Asian Banking School</p>
-      <h3>Certified Financial Sector Talent</h3>
-      <p class="sub">Asian Banking School Certification, FSTEP, September to December 2025</p>
-      <span class="see">See the certificate<svg class="ar" aria-hidden="true"><use href="#ar"/></svg></span>
-    </a>
-    <article class="cert">
-      <span class="clogo wide"><img src="/v2/img/c-mbot.webp" alt="" width="420" height="210" loading="lazy" decoding="async"></span>
-      <p class="org">Malaysia Board of Technologists</p>
-      <h3>Graduate Technologist</h3>
-      <p class="sub">Registered with MBOT in information and communication technology, August 2026</p>
-    </article>
-    <article class="cert">
-      <span class="clogo full"><img src="/v2/img/c-aicb.webp" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
-      <p class="org">Asian Institute of Chartered Bankers</p>
-      <h3>Affiliate member, AICB</h3>
-      <p class="sub">Member of Malaysia’s professional body for bankers, since November 2025</p>
-    </article>
-  </div>
-</section>
-
-<!-- ============ STOP 7: hackathons ============ -->
-<section class="stop" id="hackathons" data-stop="7" data-name="Hackathons" data-say="RM33k total!">
-  <span class="stopmark" aria-hidden="true"><b>7</b><svg><use href="#ck"/></svg></span>
-  <header class="sh">
-    <h2>Hackathons</h2>
-    <p class="intro">RM33k+ in prize money, plus a global Top 50 finish.</p>
-    <svg class="spot" viewBox="0 -34 120 170" aria-hidden="true"><use href="#base"/><g class="pose">
-      <path class="f" d="M48 46c2-3 6-3 8 0M64 46c2-3 6-3 8 0"/>
-      <path class="f ff" d="M51 53c4 8 14 8 18 0z"/>
-      <path class="s" d="M36 82c-12-20-9-58 14-78M84 82c12-20 9-58-14-78"/>
-      <path class="fp" d="M50-28h20v8c0 7-4 11-10 11s-10-4-10-11z"/>
-      <path class="s" d="M50-28h20v8c0 7-4 11-10 11s-10-4-10-11zM50-25h-5c0 6 2 9 6 9M70-25h5c0 6-2 9-6 9M60-9v6M53-2h14"/>
-      <g class="pop"><path class="p" d="M92-22l2 5 5 1-4 3 1 5-4-3-5 3 2-5-4-3 5-1z"/></g>
-    </g></svg>
-  </header>
-
-  <div class="railwrap">
-    <div class="rail" tabindex="0" role="group" aria-label="Hackathons. Swipe or use the arrow keys for more.">
-      <article class="shot">
-        <div class="ph">
-          <img src="/v2/img/h-payhack-960.webp" srcset="/v2/img/h-payhack-560.webp 560w, /v2/img/h-payhack-960.webp 960w" sizes="(max-width:719px) 84vw, 440px" width="960" height="720" alt="The winning team on stage at PayHack 2024, under screens reading Grand Champion RM20,000" loading="lazy" decoding="async">
-          <button type="button" class="tag champ" id="champ" aria-label="Champion. Press to celebrate.">Champion</button>
-        </div>
-        <div class="shotin">
-          <h3>PayHack 2024</h3>
-          <p class="made">Built <a href="https://dev.to/irfanghapar/building-duitwise-a-personal-financial-management-solution-for-malaysia-8n1" target="_blank" rel="noopener">DuitWise</a></p>
-          <ul class="pts"><li>Champion among senior engineers from Malaysia’s top banks.</li><li>Led system architecture, API integration, and pitching strategy.</li><li>Built a production-ready Open Finance solution in 24 hours.</li><li>Outperformed teams from Maybank, CIMB, RHB, Public Bank, AmBank.</li></ul>
-          <p class="prize"><span>Prize</span><b>RM20,000</b></p>
-        </div>
-      </article>
-      <article class="shot">
-        <div class="ph">
-          <img src="/v2/img/h-penang-960.webp" srcset="/v2/img/h-penang-560.webp 560w, /v2/img/h-penang-960.webp 960w" sizes="(max-width:719px) 84vw, 440px" width="960" height="720" alt="The team holding a first runner-up prize board at the Penang competition" loading="lazy" decoding="async">
-          <span class="tag">2nd place</span>
-        </div>
-        <div class="shotin">
-          <h3>Penang Global Hackathon</h3>
-          <p class="made">Built <b>Tour Inn</b></p>
-          <ul class="pts"><li>Ranked 2nd among 500+ international participants.</li><li>Delivered an end-to-end solution addressing real-world challenges.</li><li>Strong focus on usability, scalability, and impact.</li></ul>
-          <p class="prize"><span>Prize</span><b>RM3,000</b></p>
-        </div>
-      </article>
-      <article class="shot">
-        <div class="ph">
-          <img src="/v2/img/h-varsity-960.webp" srcset="/v2/img/h-varsity-560.webp 560w, /v2/img/h-varsity-960.webp 960w" sizes="(max-width:719px) 84vw, 440px" width="960" height="720" alt="Holding the Varsity Hackathon 2024 first runner-up cheque for RM10,000" loading="lazy" decoding="async">
-          <span class="tag">2nd place</span>
-        </div>
-        <div class="shotin">
-          <h3>Varsity Global Hackathon</h3>
-          <p class="made">Built <b>Rice Rescue</b></p>
-          <ul class="pts"><li>Led technical direction and system design.</li><li>Competed against 1,500+ global teams.</li><li>Delivered a scalable, high-performance solution under time pressure.</li></ul>
-          <p class="prize"><span>Prize</span><b>RM10,000</b></p>
-        </div>
-      </article>
-      <article class="shot">
-        <div class="ph fit">
-          <img src="/v2/img/h-gamers.webp" width="600" height="600" alt="Global Gamers Challenge poster by Global Citizen and Flutter" loading="lazy" decoding="async">
-          <span class="tag">Top 50</span>
-        </div>
-        <div class="shotin">
-          <h3>Google Global Gamers Challenge</h3>
-          <p class="made">Built <b>Ocean Oasis</b></p>
-          <ul class="pts"><li>Selected Top 50 worldwide.</li><li>8-week global sustainability-focused challenge by Google.</li><li>Combined game mechanics with real-world sustainability impact.</li></ul>
-          <p class="prize"><span>Participants</span><b>3,400+</b></p>
-        </div>
-      </article>
-    </div>
-    <div class="railnav"><button type="button" class="iconbtn sm" data-prev aria-label="Previous hackathon"><svg class="ar" aria-hidden="true"><use href="#chl"/></svg></button><span class="railcount" aria-hidden="true">1 / 4</span><button type="button" class="iconbtn sm" data-next aria-label="Next hackathon"><svg class="ar" aria-hidden="true"><use href="#chr"/></svg></button></div>
-  </div>
-</section>
-
-<!-- ============ STOP 8: awards ============ -->
-<section class="stop" id="awards" data-stop="8" data-name="Awards" data-say="Shiny things">
-  <span class="stopmark" aria-hidden="true"><b>8</b><svg><use href="#ck"/></svg></span>
-  <header class="sh">
-    <h2>Awards</h2>
-    <svg class="spot" viewBox="0 -34 120 170" aria-hidden="true"><use href="#base"/><g class="pose">
-      <path class="f" d="M48 46c2-3 6-3 8 0M64 46c2-3 6-3 8 0M52 54c4 5 12 5 16 0"/>
-      <path class="s" d="M32 88c-9 2-10 10-3 13M88 88c9 2 10 10 3 13"/>
-      <path d="M52 71l8 15 8-15" style="fill:none;stroke:var(--skin);stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round"/>
-      <circle cx="60" cy="91" r="7" style="fill:#ffd23f;stroke:var(--ink);stroke-width:2"/>
-      <g class="pop"><path class="p" d="M98 52l2 5 5 1-4 3 1 5-4-3-5 3 2-5-4-3 5-1z"/></g>
-    </g></svg>
-  </header>
-  <div class="awards">
-    <div>
-      <h3 class="subh">University level</h3>
-      <ul class="medals">
-        <li><b>Gold Medal for Best Overall Graduate</b><span>Faculty of Computer Science and Information Technology, UPM</span></li>
-        <li><b>Best Graduate in Software Engineering</b><span>Abdul Azim Best Graduate Award</span></li>
-        <li><b>Best Academic Achievement in Software Engineering</b><span>by Hilti</span></li>
-        <li><b>Vice Chancellor’s List</b><span>Two semesters for scoring CGPA 4.00</span></li>
-        <li><b>Dean’s List Award</b><span>Every semester (GPA above 3.75)</span></li>
-        <li><b>Gamuda Scholarship</b><span>Yayasan Gamuda, awarded in 2022</span></li>
-      </ul>
-    </div>
-    <div>
-      <h3 class="subh">Foundation level</h3>
-      <ul class="medals">
-        <li><b>Chancellor’s Award</b><span>Both semesters (CGPA 4.00)</span></li>
-        <li><b>Director’s Award</b><span>Both semesters</span></li>
-        <li><b>Top 10% ranking out of 5,000 students</b><span>Foundation in Engineering, ASiD</span></li>
-      </ul>
-    </div>
   </div>
 </section>
 

@@ -230,13 +230,16 @@ svg.off,svg.off *{animation-play-state:paused!important}
 .trip .meta{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:2px;font-size:15px;color:var(--mute)}
 .trip .meta b{font-weight:400}
 .trip .meta span{font-variant-numeric:tabular-nums}
+/* where life was at the time of each job, as a handwritten note: under the job on phones, under its dates on wider screens */
+.trip .stage{grid-column:2;margin:7px 0 0;font-size:19px;line-height:1}
 @media (min-width:720px){
   .trip li{grid-template-columns:80px minmax(0,1fr) auto;align-items:baseline;gap:0 20px}
   .colo{grid-column:1;width:80px;height:44px;align-self:center}
   .trip h3{grid-row:1;align-self:baseline}
   .trip .meta{display:contents}
   .trip .meta b{grid-column:2;grid-row:2}
-  .trip .meta span{grid-column:3;grid-row:1}
+  .trip .meta span{grid-column:3;grid-row:1;justify-self:end}
+  .trip .stage{grid-column:3;grid-row:2;justify-self:end;margin:0;font-size:20px;text-align:right}
 }
 
 /* stop 3: things i've built */
@@ -749,6 +752,9 @@ h1 .iam{display:block}
 /* logos land like a stamp, a beat after their row */
 .rv .colo,.rv .fav,.rv .clogo{opacity:0;transform:scale(1.4) rotate(-10deg);transition:opacity .15s linear calc(var(--rd,0s) + .2s),transform .45s cubic-bezier(.3,1.7,.5,1) calc(var(--rd,0s) + .2s)}
 .rv-in .colo,.rv-in .fav,.rv-in .clogo{opacity:1;transform:none}
+/* and the note beside a job writes itself on last */
+.rv .stage{clip-path:inset(-20% 100% -20% 0);transition:clip-path .5s cubic-bezier(.3,.7,.3,1) calc(var(--rd,0s) + .4s)}
+.rv-in .stage{clip-path:inset(-20% -6% -20% 0)}
 /* the section's little Irfan pops up when its stamp lands */
 .spot.arr{animation:spotarr .6s cubic-bezier(.3,1.5,.5,1)}
 @keyframes spotarr{0%{transform:translateY(10px) scale(.7);opacity:0}55%{transform:translateY(-6px) scale(1.05);opacity:1}100%{transform:none}}
