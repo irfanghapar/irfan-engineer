@@ -162,12 +162,22 @@
   ],
   "redirects": [
     {
+      "source": "/v2",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/home-version-two-v6",
       "destination": "/",
       "permanent": true
     },
     {
       "source": "/announcing-if-attachment",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/simple-design",
       "destination": "/blog",
       "permanent": true
     },
@@ -184,6 +194,26 @@
     {
       "source": "/category/finance",
       "destination": "/category/aiml",
+      "permanent": true
+    },
+    {
+      "source": "/post-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/page-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/category-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/attachment-sitemap.xml",
+      "destination": "/sitemap.xml",
       "permanent": true
     }
   ]

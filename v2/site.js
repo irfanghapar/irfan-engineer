@@ -656,7 +656,7 @@
 
   /* ---------- stop 12: ask me directly ---------- */
   /* Nothing is sent from this page. Email hands the question to the visitor's own mail app;
-     Instagram copies it, then opens a chat with me (a chat link cannot carry text). */
+     Instagram copies it, then opens my profile (a profile link cannot carry text). */
   (function () {
     var form = $('askform'), q = $('askq'), note = $('asknote');
     if (!form || !q) return;
@@ -677,7 +677,7 @@
     on($('askig'), 'click', function () {
       var t = q.value.replace(/^\s+|\s+$/g, '');
       if (!t || !navigator.clipboard || !navigator.clipboard.writeText) return;
-      navigator.clipboard.writeText(t).then(function () { say('Question copied. Paste it into the Instagram chat.'); }, function () {});
+      navigator.clipboard.writeText(t).then(function () { say('Question copied. Tap Message on my profile and paste it.'); }, function () {});
     });
   })();
 
