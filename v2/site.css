@@ -139,6 +139,8 @@ h1{font:600 clamp(40px,calc((100vw - 40px)/6.9),60px)/1 var(--disp);font-stretch
 .role{display:inline-block;white-space:nowrap;font-weight:600;color:var(--ink);text-decoration:underline wavy;text-decoration-color:var(--pop);text-decoration-thickness:1.5px;text-underline-offset:6px;clip-path:inset(-10% -3% -50% -3%);transition:clip-path .22s cubic-bezier(.5,0,.5,1)}
 .role.swap{clip-path:inset(-10% 100% -50% -3%)}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+/* phones: no buttons under the intro */
+@media (max-width:719px){.cta{display:none}}
 
 /* where the walk starts */
 .startwrap{position:relative;z-index:6;padding:22px var(--gut) 0}
