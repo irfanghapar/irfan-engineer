@@ -457,8 +457,8 @@ button.tag:active{transform:scale(.94)}
 @media (min-width:860px){.tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
 .tools li{display:flex;align-items:center;gap:12px;min-width:0;padding:10px 12px 10px 10px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font-weight:600;font-size:15.5px;line-height:1.2}
 .lg{flex:none;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:#fff}
-/* the thirteen logos live side by side in one picture; --i picks the one to show */
-.tk{--s:30px;display:block;width:var(--s);height:var(--s);background:url(/v2/img/tech.svg) calc(var(--i)*var(--s)*-1) 0/calc(var(--s)*13) var(--s) no-repeat}
+/* the seventeen logos live side by side in one picture (tools/techsprite.py); --i picks the one to show */
+.tk{--s:30px;display:block;width:var(--s);height:var(--s);background:url(/v2/img/tools.svg) calc(var(--i)*var(--s)*-1) 0/calc(var(--s)*17) var(--s) no-repeat}
 .clogo .tk{--s:34px}
 
 /* stop 11: writing */
